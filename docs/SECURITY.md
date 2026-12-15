@@ -18,9 +18,14 @@ Revoke access by clearing the claim with the same script/tooling and forcing tok
 
 Listing images must live under `listings/{ownerUid}/{listingId}/{fileName}`.
 
+All uploaded images are resized, minified, and converted to WebP in the browser before upload
+(`src/utils/image.utils.ts`). Prepared files are named `*.smf.webp`; the upload service re-prepares
+any file that did not pass through that pipeline.
+
 Allowed uploads:
 
-- MIME: `image/jpeg`, `image/png`, `image/webp`
+- MIME: `image/webp` only (sources may be JPEG, PNG, or WebP; they are converted before upload)
+- File name suffix: `.smf.webp`
 - Max size: 5 MB
 
 ## Known limitations

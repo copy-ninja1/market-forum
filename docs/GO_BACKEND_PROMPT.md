@@ -318,7 +318,7 @@ Same product surface as the existing app:
 - Profiles: `GET/PATCH /profiles/me`, `POST /profiles/me/avatar`, `GET /profiles/{id}` public
 - Categories: public list/get; admin create/patch
 - Listings: public cursor list/search/filter/sort; get by id; create/patch/status/delete; `/listings/mine`; `/profiles/{id}/listings`
-- Images: 1–2, jpeg/png/webp, max 5MB, paths `listings/{ownerId}/{listingId}/{file}`; MIME sniffed from magic bytes not client `Content-Type`
+- Images: 1–2, WebP only (client resizes, minifies, and converts before upload), max 5MB, paths `listings/{ownerId}/{listingId}/{file}` ending in `.smf.webp`; MIME sniffed from magic bytes not client `Content-Type`
 - Reports: create (not owner), mine, admin queue, moderate dismiss|hide|remove
 - Admin: user status; seed `--admin-email`
 - Ops: `GET /healthz`, `GET /readyz` (postgres + redis + bucket ping), `GET /metrics`, `GET /swagger/index.html`

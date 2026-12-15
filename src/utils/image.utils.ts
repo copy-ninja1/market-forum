@@ -12,6 +12,12 @@ const PREPARED_SUFFIX = ".smf.webp";
 const WEBP_QUALITIES = [0.82, 0.68, 0.52] as const;
 const EDGE_STEPS = [LISTING_IMAGE_MAX_EDGE_PX, 1280, 960] as const;
 
+/**
+ * Tracks files produced by `prepareListingImage` in this session so a caller cannot skip
+ * resizing and WebP encoding by merely renaming an arbitrary file to `.smf.webp`.
+ */
+const preparedFiles = new WeakSet<File>();
+
 export type ScaledSize = {
   readonly width: number;
   readonly height: number;
@@ -69,9 +75,10 @@ export function listingImageCountError(count: number): string | null {
   return null;
 }
 
-/** True when this file was already minified by `prepareListingImage`. */
+/** True when this exact file instance was already minified by `prepareListingImage`. */
 export function isPreparedListingImage(file: File): boolean {
   return (
+    preparedFiles.has(file) &&
     file.type === "image/webp" &&
     file.name.endsWith(PREPARED_SUFFIX) &&
     file.size > 0 &&
@@ -172,10 +179,12 @@ export async function prepareListingImage(file: File): Promise<File> {
       throw new Error("This photo is still too large after compression. Try a different image.");
     }
 
-    return new File([preparedBlob], webpFileName(file.name), {
+    const prepared = new File([preparedBlob], webpFileName(file.name), {
       type: "image/webp",
       lastModified: Date.now(),
     });
+    preparedFiles.add(prepared);
+    return prepared;
   } finally {
     bitmap.close();
   }

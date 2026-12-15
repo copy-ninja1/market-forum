@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
 import { Icon } from "@/components/ui/Icon";
+import { InstitutionComboBox } from "@/components/ui/InstitutionComboBox";
 import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { ROUTES } from "@/constants/route.constants";
 import { signUpSchema } from "@/features/auth/schemas/authSchemas";
@@ -69,17 +70,12 @@ export function SignUpForm() {
           {fieldErrors.displayName ? <FieldError>{fieldErrors.displayName}</FieldError> : null}
         </TextField>
 
-        <TextField fullWidth isInvalid={Boolean(fieldErrors.institution)} isRequired>
-          <Label>Institution</Label>
-          <Input
-            autoComplete="organization"
-            name="institution"
-            placeholder="Your university"
-            value={institution}
-            onChange={(event) => setInstitution(event.target.value)}
-          />
-          {fieldErrors.institution ? <FieldError>{fieldErrors.institution}</FieldError> : null}
-        </TextField>
+        <InstitutionComboBox
+          error={fieldErrors.institution}
+          isRequired
+          value={institution}
+          onChange={setInstitution}
+        />
       </div>
 
       <TextField fullWidth isInvalid={Boolean(fieldErrors.email)} isRequired>

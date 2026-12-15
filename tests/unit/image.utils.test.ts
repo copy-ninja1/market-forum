@@ -39,6 +39,13 @@ describe("listing image preparation", () => {
     await expect(prepareListingImage(file)).rejects.toThrow(/JPEG, PNG, or WebP/);
   });
 
+  it("does not trust a renamed file that claims to be prepared", () => {
+    const spoofed = new File([new Uint8Array(16)], "lamp.smf.webp", {
+      type: "image/webp",
+    });
+    expect(isPreparedListingImage(spoofed)).toBe(false);
+  });
+
   it("resizes a photo and encodes it as webp", async () => {
     let drawnWidth = 0;
     vi.stubGlobal(
