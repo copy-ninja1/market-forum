@@ -24,7 +24,7 @@ export function ReportQueueItem({
       <Card.Content className="space-y-4 p-5 md:p-6">
         <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-campus-ink/60">
+            <p className="text-xs font-semibold uppercase tracking-wide text-campus-ink/70">
               {report.status} · {formatRelativeDate(report.createdAt)}
             </p>
             <h2 className="font-display text-xl text-campus-ink">
@@ -40,7 +40,7 @@ export function ReportQueueItem({
               </Link>
             </p>
           </div>
-          <p className="text-xs text-campus-ink/60">
+          <p className="text-xs text-campus-ink/70">
             Report #{report.id.slice(0, 8)}
           </p>
         </div>
@@ -50,7 +50,7 @@ export function ReportQueueItem({
             {report.details}
           </blockquote>
         ) : (
-          <p className="text-sm italic text-campus-ink/60">
+          <p className="text-sm italic text-campus-ink/70">
             No additional details provided.
           </p>
         )}

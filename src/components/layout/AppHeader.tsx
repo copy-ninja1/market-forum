@@ -5,6 +5,7 @@ import { APP_NAME } from "@/constants/app.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import type { AppHeaderProps } from "@/components/layout/layout.interfaces";
+import { AccountMenu } from "@/components/layout/AccountMenu";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { MainNavigation } from "@/components/layout/MainNavigation";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
@@ -29,14 +30,14 @@ export function AppHeader({ className }: AppHeaderProps) {
 
   const authLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
-      "rounded-full px-3 py-2 text-sm font-semibold ",
+      "inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-semibold",
       overlay
         ? isActive
           ? "text-white"
-          : "text-white/80 hover:text-white"
+          : "text-white/85 hover:text-white"
         : isActive
           ? "text-campus-leaf"
-          : "text-campus-ink/75 hover:text-campus-ink",
+          : "text-campus-ink/80 hover:text-campus-ink",
     ].join(" ");
 
   return (
@@ -47,58 +48,47 @@ export function AppHeader({ className }: AppHeaderProps) {
           : "bg-campus-paper/92 text-campus-ink backdrop-blur-md"
       } ${className ?? ""}`.trim()}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <div className="flex min-w-0 items-center gap-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 md:px-6 md:py-3">
+        <div className="flex min-w-0 items-center gap-4 md:gap-6">
           <Link
             to={ROUTES.home}
             aria-label={APP_NAME}
-            className=" flex shrink-0 items-center gap-2.5 rounded-md"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md"
           >
             <BrandMark
               className={overlay ? "bg-white text-campus-ink" : undefined}
             />
-            <span className="font-display text-lg leading-none tracking-tight">
-              Forum
+            <span className="font-display max-w-[9.5rem] truncate text-base leading-none tracking-tight sm:max-w-none sm:text-lg">
+              {APP_NAME}
             </span>
           </Link>
           <MainNavigation tone={overlay ? "light" : "ink"} />
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1.5 lg:flex">
             {isLoading ? (
               <span
-                className={`text-sm ${overlay ? "text-white/70" : "text-campus-ink/50"}`}
+                aria-label="Checking account"
+                className={`text-sm ${overlay ? "text-white/75" : "text-campus-ink/70"}`}
               >
                 …
               </span>
             ) : isAuthenticated ? (
-              <>
-                {isAdmin ? (
-                  <NavLink to={ROUTES.adminReports} className={authLinkClass}>
-                    Admin
-                  </NavLink>
-                ) : null}
-                <NavLink to={ROUTES.profile} className={authLinkClass}>
-                  Profile
-                </NavLink>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onPress={() => {
-                    void signOut();
-                  }}
-                >
-                  Sign out
-                </Button>
-              </>
+              <AccountMenu
+                isAdmin={isAdmin}
+                overlay={overlay}
+                onSignOut={() => {
+                  void signOut();
+                }}
+              />
             ) : (
               <>
                 <NavLink to={ROUTES.signIn} className={authLinkClass}>
                   Sign in
                 </NavLink>
                 <Button
-                  size="sm"
+                  size="md"
                   variant="secondary"
                   onPress={() => {
                     navigate(ROUTES.signUp);
@@ -109,7 +99,7 @@ export function AppHeader({ className }: AppHeaderProps) {
               </>
             )}
             <Button
-              size="sm"
+              size="md"
               variant="primary"
               className={overlay ? "bg-white text-campus-ink" : undefined}
               onPress={() => {

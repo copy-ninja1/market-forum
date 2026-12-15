@@ -125,23 +125,17 @@ export function AdminCategoriesPage() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <article className="panel px-5 py-4">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-ink/55">
-            Total
-          </p>
+          <p className="meta-label">Total</p>
           <p className="font-display mt-2 text-3xl text-campus-ink">{categories.length}</p>
         </article>
         <article className="panel px-5 py-4">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-ink/55">
-            Active
-          </p>
+          <p className="meta-label">Active</p>
           <p className="font-display mt-2 text-3xl text-campus-ink">
             {categories.filter((category) => category.isActive).length}
           </p>
         </article>
         <article className="panel px-5 py-4">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-ink/55">
-            Hidden
-          </p>
+          <p className="meta-label">Hidden</p>
           <p className="font-display mt-2 text-3xl text-campus-ink">
             {categories.filter((category) => !category.isActive).length}
           </p>
@@ -231,14 +225,14 @@ export function AdminCategoriesPage() {
                     {category.slug} · order {category.sortOrder}
                   </p>
                   {category.description ? (
-                    <p className="text-sm text-campus-ink/60">{category.description}</p>
+                    <p className="text-sm text-campus-ink/70">{category.description}</p>
                   ) : null}
                 </div>
                 <span
                   className={
                     category.isActive
                       ? "text-xs font-semibold uppercase tracking-wide text-campus-leaf"
-                      : "text-xs font-semibold uppercase tracking-wide text-campus-ink/50"
+                      : "text-xs font-semibold uppercase tracking-wide text-campus-ink/70"
                   }
                 >
                   {category.isActive ? "Active" : "Inactive"}

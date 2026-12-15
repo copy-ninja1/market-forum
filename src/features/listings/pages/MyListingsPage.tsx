@@ -1,7 +1,8 @@
-import { Button } from "@heroui/react";
+import { Button, Label, ListBox, Select } from "@heroui/react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
+import { SuccessMessage } from "@/components/feedback/SuccessMessage";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
@@ -21,11 +22,13 @@ import { getErrorMessage } from "@/utils/error.utils";
 import { OWNER_EDITABLE_STATUSES, STATUS_LABELS } from "@/constants/listing.constants";
 
 export function MyListingsPage() {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { listings, isLoading, error, reload } = useMyListings();
   const { appName, siteUrl } = useSiteSeoConfig();
   const [deleteTarget, setDeleteTarget] = useState<Listing | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   const activeCount = listings.filter((listing) => listing.status === "active").length;
@@ -33,10 +36,12 @@ export function MyListingsPage() {
 
   const handleStatusChange = async (listing: Listing, status: ListingStatus) => {
     setActionError(null);
+    setStatusMessage(null);
     setUpdatingId(listing.id);
     try {
       await listingService.updateListingStatus(listing.id, status);
       await reload();
+      setStatusMessage(`"${listing.title}" is now marked as ${STATUS_LABELS[status].toLowerCase()}.`);
     } catch (cause) {
       setActionError(getErrorMessage(cause, "Could not update status."));
     } finally {
@@ -51,13 +56,13 @@ export function MyListingsPage() {
         actions={
           <>
             {user ? (
-              <Link to={memberPath(user.uid)}>
-                <Button variant="secondary">Public page</Button>
-              </Link>
+              <Button variant="secondary" onPress={() => navigate(memberPath(user.uid))}>
+                Public page
+              </Button>
             ) : null}
-            <Link to={ROUTES.createListing}>
-              <Button variant="primary">New listing</Button>
-            </Link>
+            <Button variant="primary" onPress={() => navigate(ROUTES.createListing)}>
+              New listing
+            </Button>
           </>
         }
         description="Update availability, edit details, or remove posts you no longer need."
@@ -71,6 +76,9 @@ export function MyListingsPage() {
         <StatCard hint="Marked sold by you" label="Sold" value={isLoading ? "—" : soldCount} />
       </div>
 
+      {statusMessage ? (
+        <SuccessMessage message={statusMessage} title="Listing updated" />
+      ) : null}
       {actionError ? <FormError message={actionError} /> : null}
       {error ? <ErrorState message={error} onRetry={() => void reload()} /> : null}
 
@@ -79,9 +87,9 @@ export function MyListingsPage() {
       {!isLoading && listings.length === 0 ? (
         <EmptyState
           action={
-            <Link to={ROUTES.createListing}>
-              <Button variant="primary">Post your first listing</Button>
-            </Link>
+            <Button variant="primary" onPress={() => navigate(ROUTES.createListing)}>
+              Post your first listing
+            </Button>
           }
           description="When you publish items, they will show up here with their status and price."
           title="You have no listings yet"
@@ -98,19 +106,21 @@ export function MyListingsPage() {
                 className="panel flex flex-col gap-4 p-4 md:flex-row md:items-center"
               >
                 <Link
-                  className=" size-24 shrink-0 overflow-hidden rounded-2xl bg-campus-mist"
+                  className="size-24 shrink-0 overflow-hidden rounded-2xl bg-campus-mist"
                   to={listingDetailsPath(listing.id)}
                 >
                   {cover ? (
                     <img
                       alt=""
                       className="size-full object-cover"
+                      decoding="async"
                       height={96}
+                      loading="lazy"
                       src={cover.url}
                       width={96}
                     />
                   ) : (
-                    <span className="flex size-full items-center justify-center text-xs text-campus-ink/45">
+                    <span className="flex size-full items-center justify-center text-xs text-campus-ink/65">
                       No photo
                     </span>
                   )}
@@ -126,38 +136,55 @@ export function MyListingsPage() {
                     </Link>
                     <ListingStatusBadge status={listing.status} />
                   </div>
-                  <p className="text-sm text-campus-ink/70">
+                  <p className="text-sm text-campus-ink/75">
                     {formatMoney(listing.price, listing.currencyCode)} ·{" "}
                     {listing.locationLabel}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="sr-only" htmlFor={`status-${listing.id}`}>
-                    Status for {listing.title}
-                  </label>
-                  <select
-                    className=" h-10 rounded-full bg-campus-mist/60 px-4 text-sm font-semibold"
-                    disabled={updatingId === listing.id}
-                    id={`status-${listing.id}`}
-                    value={listing.status}
-                    onChange={(event) => {
-                      const next = event.target.value as ListingStatus;
-                      if (OWNER_EDITABLE_STATUSES.includes(next)) {
-                        void handleStatusChange(listing, next);
-                      }
-                    }}
-                  >
-                    {OWNER_EDITABLE_STATUSES.map((status) => (
-                      <option key={status} value={status}>
-                        {STATUS_LABELS[status]}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="w-40">
+                    <Select
+                      fullWidth
+                      isDisabled={updatingId === listing.id}
+                      selectedKey={listing.status}
+                      onSelectionChange={(key) => {
+                        const next = String(key) as ListingStatus;
+                        if (
+                          next !== listing.status &&
+                          OWNER_EDITABLE_STATUSES.includes(next)
+                        ) {
+                          void handleStatusChange(listing, next);
+                        }
+                      }}
+                    >
+                      <Label className="sr-only">Status for {listing.title}</Label>
+                      <Select.Trigger>
+                        <Select.Value />
+                        <Select.Indicator />
+                      </Select.Trigger>
+                      <Select.Popover>
+                        <ListBox>
+                          {OWNER_EDITABLE_STATUSES.map((status) => (
+                            <ListBox.Item
+                              key={status}
+                              id={status}
+                              textValue={STATUS_LABELS[status]}
+                            >
+                              {STATUS_LABELS[status]}
+                            </ListBox.Item>
+                          ))}
+                        </ListBox>
+                      </Select.Popover>
+                    </Select>
+                  </div>
 
-                  <Link to={editListingPath(listing.id)}>
-                    <Button variant="secondary">Edit</Button>
-                  </Link>
+                  <Button
+                    variant="secondary"
+                    onPress={() => navigate(editListingPath(listing.id))}
+                  >
+                    Edit
+                  </Button>
                   <Button
                     variant="danger"
                     onPress={() => setDeleteTarget(listing)}

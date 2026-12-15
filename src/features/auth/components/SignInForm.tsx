@@ -2,27 +2,17 @@ import { Button, FieldError, Input, Label, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
+import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { signInSchema } from "@/features/auth/schemas/authSchemas";
 import { authService } from "@/features/auth/services/authService";
 import type { AuthFieldErrors } from "@/features/auth/types/auth.interfaces";
 import { ROUTES } from "@/constants/route.constants";
 import { getErrorMessage } from "@/utils/error.utils";
-import type { ZodError } from "zod";
+import { mapZodErrors } from "@/utils/validation.utils";
 
 type SignInLocationState = {
   from?: string;
 };
-
-function mapZodErrors(error: ZodError): AuthFieldErrors {
-  const errors: AuthFieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
 
 export function SignInForm() {
   const navigate = useNavigate();
@@ -60,13 +50,11 @@ export function SignInForm() {
   return (
     <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <div className="space-y-2">
-        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-leaf">
-          Sign in
-        </p>
+        <p className="eyebrow">Sign in</p>
         <h1 className="font-display text-4xl tracking-tight text-campus-ink">
           Welcome back
         </h1>
-        <p className="text-sm leading-relaxed text-campus-ink/70">
+        <p className="text-sm leading-relaxed text-campus-ink/75">
           Sign in to manage listings and contact sellers.
         </p>
       </div>
@@ -75,7 +63,7 @@ export function SignInForm() {
         <FormError message={formError} title="Sign in failed" />
       ) : null}
 
-      <TextField isInvalid={Boolean(fieldErrors.email)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.email)} isRequired fullWidth>
         <Label>Email</Label>
         <Input
           autoComplete="email"
@@ -90,14 +78,13 @@ export function SignInForm() {
         ) : null}
       </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.password)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.password)} isRequired fullWidth>
         <Label>Password</Label>
-        <Input
+        <PasswordInput
           autoComplete="current-password"
           name="password"
-          type="password"
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={setPassword}
         />
         {fieldErrors.password ? (
           <FieldError>{fieldErrors.password}</FieldError>
@@ -106,7 +93,7 @@ export function SignInForm() {
 
       <div className="flex justify-end">
         <Link
-          className=" text-sm text-campus-leaf hover:underline"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-campus-leaf hover:underline"
           to={ROUTES.passwordReset}
         >
           Forgot password?
@@ -117,10 +104,10 @@ export function SignInForm() {
         {isSubmitting ? "Signing in…" : "Sign in"}
       </Button>
 
-      <p className="text-center text-sm text-campus-ink/70">
+      <p className="text-center text-sm text-campus-ink/75">
         New here?{" "}
         <Link
-          className=" font-medium text-campus-leaf hover:underline"
+          className="inline-flex min-h-11 items-center font-medium text-campus-leaf hover:underline"
           to={ROUTES.signUp}
         >
           Create an account

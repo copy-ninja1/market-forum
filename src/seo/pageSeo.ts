@@ -45,7 +45,7 @@ export function browsePageSeo(
   const title = trimmedQuery ? `Search “${trimmedQuery}”` : "Browse listings";
   const description = trimmedQuery
     ? `Active campus listings matching “${trimmedQuery}” on ${appName}.`
-    : `Browse active campus listings on ${appName}. Filter by category, availability, and price.`;
+    : `Browse active campus listings on ${appName}. Filter by category and availability, and sort by price.`;
 
   return resolvePageSeo(
     {

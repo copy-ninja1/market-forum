@@ -61,8 +61,8 @@ export function ListingPhotoPicker({
         </p>
       </div>
       <p className="max-w-prose text-sm leading-relaxed text-campus-ink">
-        Add {MIN_LISTING_IMAGES} or {MAX_LISTING_IMAGES} photos. They are resized and saved as WebP
-        before upload, and cropped to this tall frame in browse.
+        Add at least {MIN_LISTING_IMAGES} photo, up to {MAX_LISTING_IMAGES}. They are resized
+        and saved as WebP before upload, and shown as the cover in browse.
       </p>
       <div
         className={`grid grid-cols-2 gap-3 sm:max-w-md ${isDragging ? "rounded-2xl outline outline-2 outline-offset-4 outline-campus-leaf" : ""}`}

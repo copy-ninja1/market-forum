@@ -1,24 +1,14 @@
-import { Button, FieldError, Input, Label, TextField } from "@heroui/react";
+import { Button, Description, FieldError, Input, Label, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
+import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { ROUTES } from "@/constants/route.constants";
 import { signUpSchema } from "@/features/auth/schemas/authSchemas";
 import { authService } from "@/features/auth/services/authService";
 import type { AuthFieldErrors } from "@/features/auth/types/auth.interfaces";
 import { getErrorMessage } from "@/utils/error.utils";
-
-function mapZodErrors(error: ZodError): AuthFieldErrors {
-  const errors: AuthFieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
+import { mapZodErrors } from "@/utils/validation.utils";
 
 export function SignUpForm() {
   const navigate = useNavigate();
@@ -54,13 +44,11 @@ export function SignUpForm() {
   return (
     <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <div className="space-y-2">
-        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-leaf">
-          Create account
-        </p>
+        <p className="eyebrow">Create account</p>
         <h1 className="font-display text-4xl tracking-tight text-campus-ink">
           Join the marketplace
         </h1>
-        <p className="text-sm leading-relaxed text-campus-ink/70">
+        <p className="text-sm leading-relaxed text-campus-ink/75">
           Create a student account to post listings and report suspicious ones.
         </p>
       </div>
@@ -69,7 +57,7 @@ export function SignUpForm() {
         <FormError message={formError} title="Sign up failed" />
       ) : null}
 
-      <TextField isInvalid={Boolean(fieldErrors.displayName)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.displayName)} isRequired fullWidth>
         <Label>Display name</Label>
         <Input
           autoComplete="name"
@@ -82,7 +70,7 @@ export function SignUpForm() {
         ) : null}
       </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.institution)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.institution)} isRequired fullWidth>
         <Label>Institution</Label>
         <Input
           autoComplete="organization"
@@ -90,12 +78,15 @@ export function SignUpForm() {
           value={institution}
           onChange={(event) => setInstitution(event.target.value)}
         />
+        <Description className="text-sm text-campus-ink/70">
+          Your school or university.
+        </Description>
         {fieldErrors.institution ? (
           <FieldError>{fieldErrors.institution}</FieldError>
         ) : null}
       </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.email)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.email)} isRequired fullWidth>
         <Label>Email</Label>
         <Input
           autoComplete="email"
@@ -110,15 +101,17 @@ export function SignUpForm() {
         ) : null}
       </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.password)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.password)} isRequired fullWidth>
         <Label>Password</Label>
-        <Input
+        <PasswordInput
           autoComplete="new-password"
           name="password"
-          type="password"
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={setPassword}
         />
+        <Description className="text-sm text-campus-ink/70">
+          Use at least 6 characters.
+        </Description>
         {fieldErrors.password ? (
           <FieldError>{fieldErrors.password}</FieldError>
         ) : null}
@@ -128,10 +121,10 @@ export function SignUpForm() {
         {isSubmitting ? "Creating account…" : "Create account"}
       </Button>
 
-      <p className="text-center text-sm text-campus-ink/70">
+      <p className="text-center text-sm text-campus-ink/75">
         Already have an account?{" "}
         <Link
-          className=" font-medium text-campus-leaf hover:underline"
+          className="inline-flex min-h-11 items-center font-medium text-campus-leaf hover:underline"
           to={ROUTES.signIn}
         >
           Sign in

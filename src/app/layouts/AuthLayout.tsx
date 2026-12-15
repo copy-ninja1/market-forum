@@ -13,8 +13,11 @@ export function AuthLayout() {
           <img
             alt=""
             className="size-full object-cover opacity-80"
+            decoding="async"
             height={1200}
-            src={MARKET_IMAGES.auth}
+            sizes="50vw"
+            src={MARKET_IMAGES.auth.src}
+            srcSet={MARKET_IMAGES.auth.srcSet}
             width={900}
           />
         </ParallaxLayer>
@@ -28,9 +31,7 @@ export function AuthLayout() {
             <span className="font-display text-xl">{APP_NAME}</span>
           </Link>
           <div className="max-w-md">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white/70">
-              For the campus
-            </p>
+            <p className="meta-label-light">For the campus</p>
             <p className="font-display mt-3 text-4xl leading-tight tracking-tight">
               A clearer way to pass things on.
             </p>

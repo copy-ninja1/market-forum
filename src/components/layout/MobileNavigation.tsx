@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import { Button, Disclosure } from "@heroui/react";
 import { ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -12,15 +12,17 @@ type MobileNavigationProps = {
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
-    "block rounded-xl px-3 py-2.5 text-sm font-semibold ",
+    "flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-semibold",
     isActive
       ? "bg-campus-ink text-campus-paper"
       : "text-campus-ink hover:bg-campus-mist/70",
   ].join(" ");
 
 export function MobileNavigation({ tone = "ink", onOpenChange }: MobileNavigationProps) {
+  const navigate = useNavigate();
   const { isAuthenticated, isAdmin, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const setOpen = (open: boolean) => {
     setMenuOpen(open);
@@ -31,16 +33,51 @@ export function MobileNavigation({ tone = "ink", onOpenChange }: MobileNavigatio
     setOpen(false);
   };
 
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        containerRef.current &&
+        event.target instanceof Node &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuOpen]);
+
   return (
-    <div className="lg:hidden">
+    <div ref={containerRef} className="lg:hidden">
       <Button
-        variant={tone === "light" && !menuOpen ? "secondary" : "secondary"}
-        size="sm"
-        aria-expanded={menuOpen}
         aria-controls="mobile-nav-panel"
+        aria-expanded={menuOpen}
         className={
-          tone === "light" && !menuOpen ? "bg-white/15 text-white" : undefined
+          tone === "light" && !menuOpen
+            ? "min-h-11 bg-white/15 text-white"
+            : "min-h-11"
         }
+        size="md"
+        variant="secondary"
         onPress={() => {
           setOpen(!menuOpen);
         }}
@@ -50,10 +87,28 @@ export function MobileNavigation({ tone = "ink", onOpenChange }: MobileNavigatio
 
       {menuOpen ? (
         <div
+          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-campus-paper px-4 py-4 shadow-lg"
           id="mobile-nav-panel"
-          className="absolute inset-x-0 top-full z-50 bg-campus-paper px-4 py-4 shadow-lg"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
+            <Button
+              className="mb-2 min-h-11 w-full"
+              variant="primary"
+              onPress={() => {
+                closeMenu();
+                navigate(
+                  isAuthenticated ? ROUTES.createListing : ROUTES.signIn,
+                  {
+                    state: isAuthenticated
+                      ? undefined
+                      : { from: ROUTES.createListing },
+                  },
+                );
+              }}
+            >
+              List an item
+            </Button>
+
             {PRIMARY_NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -66,9 +121,9 @@ export function MobileNavigation({ tone = "ink", onOpenChange }: MobileNavigatio
               </NavLink>
             ))}
 
-            <Disclosure className="mt-2 pt-2">
+            <Disclosure className="mt-2 border-t border-campus-ink/10 pt-2">
               <Disclosure.Heading>
-                <Disclosure.Trigger className="w-full justify-between text-sm font-semibold text-campus-ink">
+                <Disclosure.Trigger className="min-h-11 w-full justify-between text-sm font-semibold text-campus-ink">
                   Account
                   <Disclosure.Indicator />
                 </Disclosure.Trigger>
@@ -95,7 +150,7 @@ export function MobileNavigation({ tone = "ink", onOpenChange }: MobileNavigatio
                       ) : null}
                       <Button
                         variant="tertiary"
-                        className="justify-start"
+                        className="min-h-11 justify-start"
                         onPress={async () => {
                           await signOut();
                           closeMenu();

@@ -8,7 +8,7 @@ export function AuthActionStatusMark({ variant }: AuthActionStatusMarkProps) {
       ? "bg-campus-leaf/12 text-campus-leaf"
       : variant === "error"
         ? "bg-campus-copper/12 text-campus-copper"
-        : "bg-campus-mist text-campus-ink/55";
+        : "bg-campus-mist text-campus-ink/70";
 
   return (
     <div

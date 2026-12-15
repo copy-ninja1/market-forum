@@ -14,47 +14,52 @@ export function AppFooter() {
             <BrandMark className="bg-campus-paper text-campus-ink" />
             <p className="font-display text-xl">{APP_NAME}</p>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-campus-paper/75">
+          <p className="mt-4 text-sm leading-relaxed text-campus-paper/80">
             A structured board for campus listings. Browse what is available,
             post what you are finished with, and contact sellers directly.
           </p>
         </div>
 
         <nav aria-label="Explore" className="space-y-3 text-sm">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-paper/50">
-            Explore
-          </p>
-          <ul className="space-y-2">
+          <p className="meta-label-light">Explore</p>
+          <ul className="space-y-1">
             <li>
-              <Link className=" rounded-sm hover:text-white" to={ROUTES.browse}>
+              <Link
+                className="inline-flex min-h-11 items-center rounded-sm hover:text-white"
+                to={ROUTES.browse}
+              >
                 Browse listings
               </Link>
             </li>
             <li>
               <Link
-                className=" rounded-sm hover:text-white"
+                className="inline-flex min-h-11 items-center rounded-sm hover:text-white"
                 to={ROUTES.createListing}
               >
                 Post an item
               </Link>
             </li>
             <li>
-              <Link className=" rounded-sm hover:text-white" to={ROUTES.signIn}>
+              <Link
+                className="inline-flex min-h-11 items-center rounded-sm hover:text-white"
+                to={ROUTES.signIn}
+              >
                 Sign in
               </Link>
             </li>
             <li>
-              <Link className=" rounded-sm hover:text-white" to={ROUTES.signUp}>
+              <Link
+                className="inline-flex min-h-11 items-center rounded-sm hover:text-white"
+                to={ROUTES.signUp}
+              >
                 Create an account
               </Link>
             </li>
           </ul>
         </nav>
 
-        <div className="space-y-3 text-sm text-campus-paper/75">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-paper/50">
-            Before you meet
-          </p>
+        <div className="space-y-3 text-sm text-campus-paper/80">
+          <p className="meta-label-light">Before you meet</p>
           <p className="leading-relaxed">
             Listings are posted by community members. They are not
             identity-verified and this marketplace does not handle payment or
@@ -67,9 +72,8 @@ export function AppFooter() {
         </div>
       </div>
       <div className="bg-white/5">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-campus-paper/55 md:px-6">
-          © {CURRENT_YEAR} {APP_NAME}. Editorial photography on the marketing
-          pages is used for atmosphere, not as live inventory.
+        <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-campus-paper/75 md:px-6">
+          © {CURRENT_YEAR} {APP_NAME}. Listings are created by students.
         </p>
       </div>
     </footer>

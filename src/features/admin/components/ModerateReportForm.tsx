@@ -1,26 +1,13 @@
 import { Button, FieldError, Label, ListBox, Select, TextArea, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
 import type { ModerateReportFormProps } from "@/features/admin/types/admin.interfaces";
 import { moderateReportSchema } from "@/features/reports/schemas/reportSchemas";
 import type { ModerationAction } from "@/features/reports/types/report.types";
 import { getErrorMessage } from "@/utils/error.utils";
+import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 type ModerationActionChoice = Exclude<ModerationAction, "none">;
-
-type FieldErrors = Record<string, string>;
-
-function mapZodErrors(error: ZodError): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
 
 export function ModerateReportForm({
   reportId,

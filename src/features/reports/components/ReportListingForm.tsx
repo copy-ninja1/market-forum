@@ -1,6 +1,5 @@
 import { Button, FieldError, Label, ListBox, Select, TextArea, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
 import { SuccessMessage } from "@/components/feedback/SuccessMessage";
 import { REPORT_REASON_LABELS } from "@/features/reports/constants/report.constants";
@@ -8,25 +7,13 @@ import { createReportSchema } from "@/features/reports/schemas/reportSchemas";
 import { reportService } from "@/features/reports/services/reportService";
 import type { ReportReasonCode } from "@/features/reports/types/report.types";
 import { getErrorMessage } from "@/utils/error.utils";
+import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 type ReportListingFormProps = {
   readonly listingId: string;
   readonly reporterUid: string;
   readonly onRequireSignIn?: () => void;
 };
-
-type FieldErrors = Record<string, string>;
-
-function mapZodErrors(error: ZodError): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
 
 const REASON_CODES = Object.keys(REPORT_REASON_LABELS) as ReportReasonCode[];
 

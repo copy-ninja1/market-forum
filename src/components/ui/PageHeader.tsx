@@ -7,9 +7,7 @@ export function PageHeader({ title, eyebrow, description, actions, className }: 
     >
       <div className="max-w-2xl space-y-2">
         {eyebrow ? (
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-campus-leaf">
-            {eyebrow}
-          </p>
+          <p className="eyebrow">{eyebrow}</p>
         ) : null}
         <h1 className="font-display text-4xl tracking-tight text-campus-ink md:text-5xl">{title}</h1>
         {description ? (

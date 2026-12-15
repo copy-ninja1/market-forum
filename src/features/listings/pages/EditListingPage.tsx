@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { Button } from "@heroui/react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -52,9 +52,9 @@ export function EditListingPage() {
         <DocumentHead seo={seo} />
         <EmptyState
           action={
-            <Link to={ROUTES.myListings}>
-              <Button variant="primary">My listings</Button>
-            </Link>
+            <Button variant="primary" onPress={() => navigate(ROUTES.myListings)}>
+              My listings
+            </Button>
           }
           title="Listing not found"
         />

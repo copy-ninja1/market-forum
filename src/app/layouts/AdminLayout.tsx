@@ -41,9 +41,7 @@ export function AdminLayout() {
               <span className="font-display block text-lg leading-none">
                 {APP_NAME}
               </span>
-              <span className="mt-1 block text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/55">
-                Admin desk
-              </span>
+              <span className="meta-label-light mt-1 block">Admin desk</span>
             </span>
           </Link>
         </div>
@@ -67,7 +65,7 @@ export function AdminLayout() {
           <p className="text-sm font-semibold">
             {profile?.displayName ?? "Administrator"}
           </p>
-          <p className="mt-1 text-xs text-white/55">Moderator access</p>
+          <p className="mt-1 text-xs text-white/75">Moderator access</p>
           <button
             className=" mt-4 rounded-full px-3 py-2 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white"
             type="button"

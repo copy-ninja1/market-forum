@@ -11,7 +11,7 @@ export function ListingCard({ listing }: ListingCardProps) {
   return (
     <article className="h-full">
       <Link
-        className=" group flex h-full flex-col overflow-hidden rounded-3xl bg-white"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-campus-ink/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-32px_oklch(0.22_0.04_255/0.55)]"
         to={detailPath}
       >
         <div className="relative aspect-[4/5] overflow-hidden bg-campus-mist">
@@ -19,14 +19,15 @@ export function ListingCard({ listing }: ListingCardProps) {
             <img
               alt={cover.altText}
               className="size-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              decoding="async"
               height={480}
               loading="lazy"
               src={cover.url}
-              width={360}
+              width={384}
             />
           ) : (
             <div className="flex size-full items-end bg-[radial-gradient(circle_at_30%_20%,oklch(0.93_0.02_88),oklch(0.86_0.02_88))] p-4">
-              <span className="font-display text-2xl text-campus-ink/35">
+              <span className="font-display text-2xl text-campus-ink/60">
                 No photo
               </span>
             </div>
@@ -42,7 +43,7 @@ export function ListingCard({ listing }: ListingCardProps) {
           <h2 className="font-display line-clamp-2 text-xl leading-snug tracking-tight text-campus-ink">
             {listing.title}
           </h2>
-          <p className="mt-auto text-sm text-campus-ink/65">
+          <p className="mt-auto truncate text-sm text-campus-ink/70">
             {listing.categoryName} · {listing.locationLabel}
           </p>
         </div>

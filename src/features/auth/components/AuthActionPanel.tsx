@@ -1,31 +1,16 @@
-import { Button, FieldError, Input, Label, TextField } from "@heroui/react";
+import { Button, Description, FieldError, Label, TextField } from "@heroui/react";
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import type { ZodError } from "zod";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
 import { ROUTES } from "@/constants/route.constants";
 import { AuthActionStatusMark } from "@/features/auth/components/AuthActionStatusMark";
+import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { confirmPasswordResetSchema } from "@/features/auth/schemas/authSchemas";
 import { authActionService } from "@/features/auth/services/authActionService";
 import type { AuthActionMode, AuthActionStatus } from "@/features/auth/types/authAction.types";
 import { getErrorMessage } from "@/utils/error.utils";
-
-type FieldErrors = {
-  password?: string;
-  confirmPassword?: string;
-};
-
-function mapZodErrors(error: ZodError): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if ((key === "password" || key === "confirmPassword") && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
+import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 function assertNever(value: never): never {
   throw new Error(`Unhandled auth action mode: ${String(value)}`);
@@ -67,6 +52,7 @@ function successCopy(mode: AuthActionMode, email: string | null): {
 }
 
 export function AuthActionPanel() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { user, isLoading: isAuthLoading, refreshUser } = useAuth();
   const modeParam = searchParams.get("mode");
@@ -246,16 +232,20 @@ export function AuthActionPanel() {
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link className="w-full sm:w-auto" to={ROUTES.signIn}>
-            <Button className="w-full" variant="primary">
-              Back to sign in
-            </Button>
-          </Link>
-          <Link className="w-full sm:w-auto" to={ROUTES.passwordReset}>
-            <Button className="w-full" variant="secondary">
-              Request a new link
-            </Button>
-          </Link>
+          <Button
+            className="w-full sm:w-auto"
+            variant="primary"
+            onPress={() => navigate(ROUTES.signIn)}
+          >
+            Back to sign in
+          </Button>
+          <Button
+            className="w-full sm:w-auto"
+            variant="secondary"
+            onPress={() => navigate(ROUTES.passwordReset)}
+          >
+            Request a new link
+          </Button>
         </div>
       </div>
     );
@@ -274,19 +264,22 @@ export function AuthActionPanel() {
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link className="w-full sm:w-auto" to={ROUTES.signIn}>
-            <Button className="w-full" variant="primary">
-              Sign in
-            </Button>
-          </Link>
-          <Link
+          <Button
             className="w-full sm:w-auto"
-            to={mode === "resetPassword" ? ROUTES.passwordReset : ROUTES.signUp}
+            variant="primary"
+            onPress={() => navigate(ROUTES.signIn)}
           >
-            <Button className="w-full" variant="secondary">
-              {mode === "resetPassword" ? "Request a new reset" : "Create account"}
-            </Button>
-          </Link>
+            Sign in
+          </Button>
+          <Button
+            className="w-full sm:w-auto"
+            variant="secondary"
+            onPress={() =>
+              navigate(mode === "resetPassword" ? ROUTES.passwordReset : ROUTES.signUp)
+            }
+          >
+            {mode === "resetPassword" ? "Request a new reset" : "Create account"}
+          </Button>
         </div>
       </div>
     );
@@ -310,26 +303,27 @@ export function AuthActionPanel() {
           <FormError message={errorMessage} title="Reset failed" />
         ) : null}
 
-        <TextField isInvalid={Boolean(fieldErrors.password)} fullWidth>
+        <TextField isInvalid={Boolean(fieldErrors.password)} isRequired fullWidth>
           <Label>New password</Label>
-          <Input
+          <PasswordInput
             autoComplete="new-password"
             name="password"
-            type="password"
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={setPassword}
           />
+          <Description className="text-sm text-campus-ink/70">
+            Use at least 6 characters.
+          </Description>
           {fieldErrors.password ? <FieldError>{fieldErrors.password}</FieldError> : null}
         </TextField>
 
-        <TextField isInvalid={Boolean(fieldErrors.confirmPassword)} fullWidth>
+        <TextField isInvalid={Boolean(fieldErrors.confirmPassword)} isRequired fullWidth>
           <Label>Confirm password</Label>
-          <Input
+          <PasswordInput
             autoComplete="new-password"
             name="confirmPassword"
-            type="password"
             value={confirmPassword}
-            onChange={(event) => setConfirmPassword(event.target.value)}
+            onChange={setConfirmPassword}
           />
           {fieldErrors.confirmPassword ? (
             <FieldError>{fieldErrors.confirmPassword}</FieldError>
@@ -353,20 +347,21 @@ export function AuthActionPanel() {
           <p className="text-sm leading-relaxed text-campus-ink/70">{copy.body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link
+          <Button
             className="w-full sm:w-auto"
-            to={mode === "resetPassword" ? ROUTES.signIn : ROUTES.browse}
+            variant="primary"
+            onPress={() => navigate(mode === "resetPassword" ? ROUTES.signIn : ROUTES.browse)}
           >
-            <Button className="w-full" variant="primary">
-              {mode === "resetPassword" ? "Sign in" : "Browse listings"}
-            </Button>
-          </Link>
+            {mode === "resetPassword" ? "Sign in" : "Browse listings"}
+          </Button>
           {mode !== "resetPassword" ? (
-            <Link className="w-full sm:w-auto" to={ROUTES.signIn}>
-              <Button className="w-full" variant="secondary">
-                Sign in
-              </Button>
-            </Link>
+            <Button
+              className="w-full sm:w-auto"
+              variant="secondary"
+              onPress={() => navigate(ROUTES.signIn)}
+            >
+              Sign in
+            </Button>
           ) : null}
         </div>
       </div>

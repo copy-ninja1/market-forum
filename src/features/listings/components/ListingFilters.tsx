@@ -1,6 +1,5 @@
 import { Label, ListBox, Select } from "@heroui/react";
-import { LISTING_SORT_OPTIONS } from "@/constants/listing.constants";
-import { SORT_LABELS } from "@/constants/listing.constants";
+import { LISTING_SORT_OPTIONS, SORT_LABELS } from "@/constants/listing.constants";
 import type { ListingAvailabilityFilter, ListingSortOption } from "@/features/listings/types/listing.types";
 import type { ListingFiltersProps } from "@/features/listings/types/listing.interfaces";
 
@@ -18,6 +17,7 @@ export function ListingFilters({
   categories,
   isCategoriesLoading = false,
   layout = "grid",
+  showSort = true,
   onCategoryChange,
   onAvailabilityChange,
   onSortChange,
@@ -76,26 +76,58 @@ export function ListingFilters({
         </Select.Popover>
       </Select>
 
-      <Select
-        fullWidth
-        selectedKey={sort}
-        onSelectionChange={(key) => onSortChange(String(key) as ListingSortOption)}
-      >
-        <Label>Sort</Label>
-        <Select.Trigger>
-          <Select.Value />
-          <Select.Indicator />
-        </Select.Trigger>
-        <Select.Popover>
-          <ListBox>
-            {LISTING_SORT_OPTIONS.map((option) => (
-              <ListBox.Item key={option} id={option} textValue={SORT_LABELS[option]}>
-                {SORT_LABELS[option]}
-              </ListBox.Item>
-            ))}
-          </ListBox>
-        </Select.Popover>
-      </Select>
+      {showSort ? (
+        <Select
+          fullWidth
+          selectedKey={sort}
+          onSelectionChange={(key) => onSortChange(String(key) as ListingSortOption)}
+        >
+          <Label>Sort</Label>
+          <Select.Trigger>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox>
+              {LISTING_SORT_OPTIONS.map((option) => (
+                <ListBox.Item key={option} id={option} textValue={SORT_LABELS[option]}>
+                  {SORT_LABELS[option]}
+                </ListBox.Item>
+              ))}
+            </ListBox>
+          </Select.Popover>
+        </Select>
+      ) : null}
     </div>
+  );
+}
+
+type ListingSortSelectProps = {
+  readonly sort: ListingSortOption;
+  readonly onSortChange: (sort: ListingSortOption) => void;
+};
+
+export function ListingSortSelect({ sort, onSortChange }: ListingSortSelectProps) {
+  return (
+    <Select
+      fullWidth
+      selectedKey={sort}
+      onSelectionChange={(key) => onSortChange(String(key) as ListingSortOption)}
+    >
+      <Label className="sr-only">Sort listings</Label>
+      <Select.Trigger>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+      <Select.Popover>
+        <ListBox>
+          {LISTING_SORT_OPTIONS.map((option) => (
+            <ListBox.Item key={option} id={option} textValue={SORT_LABELS[option]}>
+              {SORT_LABELS[option]}
+            </ListBox.Item>
+          ))}
+        </ListBox>
+      </Select.Popover>
+    </Select>
   );
 }

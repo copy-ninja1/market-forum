@@ -1,7 +1,6 @@
 import { Button, FieldError, Input, Label, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
 import { SuccessMessage } from "@/components/feedback/SuccessMessage";
 import { ROUTES } from "@/constants/route.constants";
@@ -9,17 +8,7 @@ import { passwordResetSchema } from "@/features/auth/schemas/authSchemas";
 import { authService } from "@/features/auth/services/authService";
 import type { AuthFieldErrors } from "@/features/auth/types/auth.interfaces";
 import { getErrorMessage } from "@/utils/error.utils";
-
-function mapZodErrors(error: ZodError): AuthFieldErrors {
-  const errors: AuthFieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
+import { mapZodErrors } from "@/utils/validation.utils";
 
 export function PasswordResetForm() {
   const [email, setEmail] = useState("");
@@ -54,13 +43,11 @@ export function PasswordResetForm() {
   return (
     <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <div className="space-y-2">
-        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-leaf">
-          Account recovery
-        </p>
+        <p className="eyebrow">Account recovery</p>
         <h1 className="font-display text-4xl tracking-tight text-campus-ink">
           Reset password
         </h1>
-        <p className="text-sm leading-relaxed text-campus-ink/70">
+        <p className="text-sm leading-relaxed text-campus-ink/75">
           We will email you a link to choose a new password.
         </p>
       </div>
@@ -76,7 +63,7 @@ export function PasswordResetForm() {
         <FormError message={formError} title="Reset failed" />
       ) : null}
 
-      <TextField isInvalid={Boolean(fieldErrors.email)} fullWidth>
+      <TextField isInvalid={Boolean(fieldErrors.email)} isRequired fullWidth>
         <Label>Email</Label>
         <Input
           autoComplete="email"
@@ -95,9 +82,9 @@ export function PasswordResetForm() {
         {isSubmitting ? "Sending…" : "Send reset link"}
       </Button>
 
-      <p className="text-center text-sm text-campus-ink/70">
+      <p className="text-center text-sm text-campus-ink/75">
         <Link
-          className=" font-medium text-campus-leaf hover:underline"
+          className="inline-flex min-h-11 items-center font-medium text-campus-leaf hover:underline"
           to={ROUTES.signIn}
         >
           Back to sign in

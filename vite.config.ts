@@ -22,7 +22,7 @@ export default defineConfig({
       ],
       manifest: {
         name: "Student Market Forum",
-        short_name: "Campus Market",
+        short_name: "Student Market",
         description:
           "Campus marketplace where students browse listings, publish items, and contact sellers.",
         theme_color: "#1c2430",

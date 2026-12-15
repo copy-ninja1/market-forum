@@ -1,25 +1,12 @@
-import { Button, FieldError, Input, Label, ListBox, Select, TextField } from "@heroui/react";
+import { Button, Description, FieldError, Input, Label, ListBox, Select, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
 import { SuccessMessage } from "@/components/feedback/SuccessMessage";
 import { updateProfileSchema } from "@/features/profiles/schemas/profileSchemas";
 import type { ProfileFormProps } from "@/features/profiles/types/profile.interfaces";
 import type { ContactType } from "@/features/listings/types/listing.types";
 import { getErrorMessage } from "@/utils/error.utils";
-
-type FieldErrors = Record<string, string>;
-
-function mapZodErrors(error: ZodError): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path[0];
-    if (typeof key === "string" && !errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
+import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 export function ProfileForm({ profile, isSubmitting = false, onSubmit }: ProfileFormProps) {
   const [displayName, setDisplayName] = useState(profile.displayName);
@@ -69,13 +56,16 @@ export function ProfileForm({ profile, isSubmitting = false, onSubmit }: Profile
       {successMessage ? <SuccessMessage message={successMessage} title="Saved" /> : null}
       {formError ? <FormError message={formError} /> : null}
 
-      <TextField fullWidth isInvalid={Boolean(fieldErrors.displayName)}>
+      <TextField fullWidth isInvalid={Boolean(fieldErrors.displayName)} isRequired>
         <Label>Display name</Label>
         <Input value={displayName} onChange={(event) => setDisplayName(event.target.value)} />
+        <Description className="text-sm text-campus-ink/70">
+          Shown on your listings and public page.
+        </Description>
         {fieldErrors.displayName ? <FieldError>{fieldErrors.displayName}</FieldError> : null}
       </TextField>
 
-      <TextField fullWidth isInvalid={Boolean(fieldErrors.institution)}>
+      <TextField fullWidth isInvalid={Boolean(fieldErrors.institution)} isRequired>
         <Label>Institution</Label>
         <Input value={institution} onChange={(event) => setInstitution(event.target.value)} />
         {fieldErrors.institution ? <FieldError>{fieldErrors.institution}</FieldError> : null}
@@ -106,12 +96,16 @@ export function ProfileForm({ profile, isSubmitting = false, onSubmit }: Profile
         </Select.Popover>
       </Select>
 
-      <TextField fullWidth isInvalid={Boolean(fieldErrors.preferredContactValue)}>
-        <Label>Preferred contact value</Label>
+      <TextField fullWidth isInvalid={Boolean(fieldErrors.preferredContactValue)} isRequired>
+        <Label>Preferred contact detail</Label>
         <Input
           value={preferredContactValue}
           onChange={(event) => setPreferredContactValue(event.target.value)}
         />
+        <Description className="text-sm text-campus-ink/70">
+          Your email, phone number, or another way to reach you. Each listing still has its own
+          public contact.
+        </Description>
         {fieldErrors.preferredContactValue ? (
           <FieldError>{fieldErrors.preferredContactValue}</FieldError>
         ) : null}

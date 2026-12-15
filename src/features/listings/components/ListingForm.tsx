@@ -9,7 +9,6 @@ import {
   TextField,
 } from "@heroui/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { ZodError } from "zod";
 import { FormError } from "@/components/feedback/FormError";
 import { LISTING_CURRENCY_CODE, MAX_LISTING_IMAGES } from "@/constants/app.constants";
 import {
@@ -26,21 +25,9 @@ import type { ContactType, ListingCondition } from "@/features/listings/types/li
 import { getErrorMessage } from "@/utils/error.utils";
 import { createObjectUrl, revokeObjectUrl } from "@/utils/file.utils";
 import { listingImageCountError, prepareListingImage } from "@/utils/image.utils";
+import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 const NO_EXISTING_IMAGES: readonly ListingImage[] = [];
-
-type FieldErrors = Record<string, string>;
-
-function mapZodErrors(error: ZodError): FieldErrors {
-  const errors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = issue.path.map(String).join(".");
-    if (!errors[key]) {
-      errors[key] = issue.message;
-    }
-  }
-  return errors;
-}
 
 function contactPlaceholder(contactType: ContactType): string {
   switch (contactType) {
@@ -260,7 +247,7 @@ export function ListingForm({
 
       <fieldset className="space-y-4 border-0 p-0">
         <legend className="mb-4 text-lg font-semibold text-campus-ink">The item</legend>
-        <TextField fullWidth isInvalid={Boolean(fieldErrors.title)}>
+        <TextField fullWidth isInvalid={Boolean(fieldErrors.title)} isRequired>
           <Label>Title</Label>
           <Input
             placeholder="Calculus textbook, barely marked"
@@ -270,7 +257,7 @@ export function ListingForm({
           {fieldErrors.title ? <FieldError>{fieldErrors.title}</FieldError> : null}
         </TextField>
 
-        <TextField fullWidth isInvalid={Boolean(fieldErrors.description)}>
+        <TextField fullWidth isInvalid={Boolean(fieldErrors.description)} isRequired>
           <Label>Description</Label>
           <TextArea
             className="min-h-32"
@@ -333,7 +320,7 @@ export function ListingForm({
           </Select>
         </div>
 
-        <TextField fullWidth isInvalid={Boolean(fieldErrors.locationLabel)}>
+        <TextField fullWidth isInvalid={Boolean(fieldErrors.locationLabel)} isRequired>
           <Label>Location</Label>
           <Input
             placeholder="Faculty of Science, main campus"
@@ -395,7 +382,7 @@ export function ListingForm({
             </Select.Popover>
           </Select>
 
-          <TextField fullWidth isInvalid={Boolean(fieldErrors.contactValue)}>
+          <TextField fullWidth isInvalid={Boolean(fieldErrors.contactValue)} isRequired>
             <Label>Contact</Label>
             <Input
               placeholder={contactPlaceholder(values.contactType)}

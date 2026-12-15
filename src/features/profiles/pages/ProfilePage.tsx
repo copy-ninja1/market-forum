@@ -1,5 +1,5 @@
 import { Button } from "@heroui/react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -9,9 +9,10 @@ import { ProfileForm } from "@/features/profiles/components/ProfileForm";
 import { profileService } from "@/features/profiles/services/profileService";
 import type { UpdateProfileSchema } from "@/features/profiles/schemas/profileSchemas";
 import { DocumentHead, profilePageSeo, useSiteSeoConfig } from "@/seo";
-import { formatRelativeDate } from "@/utils/date.utils";
+import { formatMonthYear } from "@/utils/date.utils";
 
 export function ProfilePage() {
+  const navigate = useNavigate();
   const { profile, isLoading, refreshProfile } = useAuth();
   const { appName, siteUrl } = useSiteSeoConfig();
   const seo = profilePageSeo(siteUrl, appName);
@@ -49,9 +50,9 @@ export function ProfilePage() {
       <DocumentHead seo={seo} />
       <PageHeader
         actions={
-          <Link to={memberPath(profile.uid)}>
-            <Button variant="secondary">Public page</Button>
-          </Link>
+          <Button variant="secondary" onPress={() => navigate(memberPath(profile.uid))}>
+            Public page
+          </Button>
         }
         description="Your display name and institution appear on your public page, with your current listings. Contact details stay on each listing you publish."
         eyebrow="Account"
@@ -64,6 +65,7 @@ export function ProfilePage() {
             <img
               alt=""
               className="size-20 rounded-2xl object-cover"
+              decoding="async"
               height={80}
               src={profile.avatarUrl}
               width={80}
@@ -76,12 +78,12 @@ export function ProfilePage() {
           <h2 className="font-display mt-4 text-3xl tracking-tight text-campus-ink">
             {profile.displayName}
           </h2>
-          <p className="mt-1 text-sm text-campus-ink/70">{profile.institution || "Campus member"}</p>
+          <p className="mt-1 text-sm text-campus-ink/75">{profile.institution || "Campus member"}</p>
           {profile.email ? (
-            <p className="mt-4 break-all text-sm text-campus-ink/60">{profile.email}</p>
+            <p className="mt-4 break-all text-sm text-campus-ink/70">{profile.email}</p>
           ) : null}
-          <p className="mt-4 text-xs uppercase tracking-[0.16em] text-campus-ink/45">
-            Member since {formatRelativeDate(profile.createdAt)}
+          <p className="meta-label mt-4">
+            Member since {formatMonthYear(profile.createdAt)}
           </p>
         </aside>
 

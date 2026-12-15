@@ -79,10 +79,6 @@ export interface ListingGridProps {
   readonly emptyAction?: ReactNode;
 }
 
-export interface ListingCatalogProps extends ListingGridProps {
-  readonly showSeller?: boolean;
-}
-
 export interface ListingFiltersProps {
   readonly categoryId: string;
   readonly availability: ListingAvailabilityFilter;
@@ -90,6 +86,7 @@ export interface ListingFiltersProps {
   readonly categories: readonly { id: string; name: string }[];
   readonly isCategoriesLoading?: boolean;
   readonly layout?: "grid" | "stack";
+  readonly showSort?: boolean;
   readonly onCategoryChange: (categoryId: string) => void;
   readonly onAvailabilityChange: (availability: ListingAvailabilityFilter) => void;
   readonly onSortChange: (sort: ListingSortOption) => void;

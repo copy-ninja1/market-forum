@@ -7,11 +7,9 @@ type StatCardProps = {
 export function StatCard({ label, value, hint }: StatCardProps) {
   return (
     <article className="panel px-5 py-4">
-      <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-campus-ink/55">
-        {label}
-      </p>
+      <p className="meta-label">{label}</p>
       <p className="font-display mt-2 text-3xl tracking-tight text-campus-ink">{value}</p>
-      {hint ? <p className="mt-1 text-sm text-campus-ink/65">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-sm text-campus-ink/70">{hint}</p> : null}
     </article>
   );
 }
