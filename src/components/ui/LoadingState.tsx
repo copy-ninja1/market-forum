@@ -7,7 +7,7 @@ export function LoadingState({
   fullScreen = false,
 }: LoadingStateProps) {
   const containerClass = fullScreen
-    ? "flex min-h-screen flex-col items-center justify-center gap-3"
+    ? "flex min-h-screen flex-col items-center justify-center gap-3 bg-campus-paper"
     : "panel flex flex-col items-center justify-center gap-3 py-16";
 
   return (
@@ -18,7 +18,7 @@ export function LoadingState({
       aria-busy="true"
     >
       <Spinner color="accent" size="lg" />
-      <p className="text-sm text-campus-ink/70">{message}</p>
+      <p className="text-sm text-campus-ink/60">{message}</p>
     </div>
   );
 }

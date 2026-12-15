@@ -3,16 +3,35 @@ import { APP_NAME } from "@/constants/app.constants";
 import { MARKET_IMAGES } from "@/constants/marketing.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { BrandMark } from "@/components/layout/BrandMark";
+import { Icon } from "@/components/ui/Icon";
 import { ParallaxLayer } from "@/components/marketing/ParallaxLayer";
+
+const BENEFITS = [
+  {
+    icon: "tag" as const,
+    title: "Publish structured listings",
+    copy: "Price, condition, location, photos, and the contact method you choose.",
+  },
+  {
+    icon: "layoutDashboard" as const,
+    title: "Manage everything in one place",
+    copy: "Track active, sold, and unavailable items from your seller workspace.",
+  },
+  {
+    icon: "shieldCheck" as const,
+    title: "Moderated community board",
+    copy: "Report suspicious or misleading posts for administrator review.",
+  },
+];
 
 export function AuthLayout() {
   return (
-    <div className="grid min-h-screen bg-campus-paper lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-campus-ink lg:block">
+    <div className="min-h-screen bg-campus-paper lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <aside className="relative hidden overflow-hidden bg-campus-ink lg:flex lg:flex-col">
         <ParallaxLayer className="absolute -inset-y-32 inset-x-0" speed={0.1}>
           <img
             alt=""
-            className="size-full object-cover opacity-80"
+            className="size-full object-cover opacity-45"
             decoding="async"
             height={1200}
             sizes="50vw"
@@ -21,38 +40,72 @@ export function AuthLayout() {
             width={900}
           />
         </ParallaxLayer>
-        <div className="absolute inset-0 bg-gradient-to-t from-campus-ink via-campus-ink/55 to-campus-ink/20" />
-        <div className="relative flex h-full flex-col justify-between p-10 text-campus-paper">
-          <Link
-            to={ROUTES.home}
-            className=" flex w-fit items-center gap-2.5 rounded-md"
-          >
-            <BrandMark className="bg-campus-paper text-campus-ink" />
-            <span className="font-display text-xl">{APP_NAME}</span>
+        <div className="app-grid absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-campus-ink via-campus-ink/80 to-campus-ink/55" />
+
+        <div className="relative flex h-full flex-col justify-between p-10 text-white xl:p-14">
+          <Link to={ROUTES.home} className="flex w-fit items-center gap-2.5 rounded-lg">
+            <BrandMark className="bg-white text-campus-ink" />
+            <span className="font-display text-lg text-white">{APP_NAME}</span>
           </Link>
+
           <div className="max-w-md">
-            <p className="meta-label-light">For the campus</p>
-            <p className="font-display mt-3 text-4xl leading-tight tracking-tight">
+            <p className="meta-label-light">Campus marketplace</p>
+            <p className="font-display mt-3 text-4xl leading-[1.1] text-white xl:text-[2.75rem]">
               A clearer way to pass things on.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/80">
-              Post a listing with a price, a photo, and the contact method you
-              want people to use. Buyers reach you directly.
-            </p>
+            <ul className="mt-8 space-y-5">
+              {BENEFITS.map((benefit) => (
+                <li key={benefit.title} className="flex gap-3.5">
+                  <span
+                    aria-hidden
+                    className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-white"
+                  >
+                    <Icon className="size-4" name={benefit.icon} />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-white">{benefit.title}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-white/65">{benefit.copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <p className="text-xs text-white/45">
+            Direct seller contact. No in-app checkout or delivery.
+          </p>
         </div>
       </aside>
 
-      <div className="flex flex-col justify-center px-5 py-10 md:px-12">
-        <Link
-          to={ROUTES.home}
-          className=" mb-8 flex w-fit items-center gap-2.5 text-campus-ink lg:hidden"
-        >
-          <BrandMark />
-          <span className="font-display text-xl">{APP_NAME}</span>
-        </Link>
-        <div className="mx-auto w-full max-w-md">
-          <Outlet />
+      <div className="relative flex min-h-screen flex-col px-5 py-8 sm:px-10 md:px-14">
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            to={ROUTES.home}
+            className="flex w-fit items-center gap-2.5 rounded-lg text-campus-ink lg:hidden"
+          >
+            <BrandMark />
+            <span className="font-display text-base">{APP_NAME}</span>
+          </Link>
+          <Link
+            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-campus-ink/65 transition hover:bg-surface-subtle hover:text-campus-ink"
+            to={ROUTES.home}
+          >
+            <Icon className="size-4" name="arrowLeft" />
+            Back to marketplace
+          </Link>
+        </div>
+
+        <div className="flex flex-1 items-center justify-center py-8">
+          <div className="w-full max-w-md">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8">
+              <Outlet />
+            </div>
+            <p className="mt-5 text-center text-xs leading-relaxed text-campus-ink/45">
+              By continuing you agree to use the marketplace responsibly and meet in public
+              campus spaces.
+            </p>
+          </div>
         </div>
       </div>
     </div>

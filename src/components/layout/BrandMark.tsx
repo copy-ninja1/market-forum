@@ -7,7 +7,7 @@ export function BrandMark({ className }: BrandMarkProps) {
   return (
     <span
       aria-hidden
-      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-campus-ink text-campus-paper ${className ?? ""}`.trim()}
+      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-campus-ink text-white shadow-sm ${className ?? ""}`.trim()}
     >
       <svg fill="none" height="20" viewBox="0 0 64 64" width="20">
         <path

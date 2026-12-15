@@ -4,6 +4,8 @@ export { injectSeoIntoHtml, buildHeadTags } from "@/seo/injectSeoIntoHtml";
 export {
   homePageSeo,
   browsePageSeo,
+  safetyPageSeo,
+  dashboardPageSeo,
   listingPageSeo,
   listingNotFoundSeo,
   memberPageSeo,

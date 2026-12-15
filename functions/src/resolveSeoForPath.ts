@@ -1,6 +1,7 @@
 import {
   browsePageSeo,
   createListingPageSeo,
+  dashboardPageSeo,
   editListingPageSeo,
   forbiddenPageSeo,
   homePageSeo,
@@ -11,6 +12,7 @@ import {
   myListingsPageSeo,
   notFoundPageSeo,
   passwordResetPageSeo,
+  safetyPageSeo,
   authActionPageSeo,
   profilePageSeo,
   signInPageSeo,
@@ -41,6 +43,10 @@ export async function resolveSeoForPath(
     };
   }
 
+  if (path === "/safety") {
+    return { seo: safetyPageSeo(siteUrl, appName), status: 200 };
+  }
+
   if (path === "/auth/sign-in") {
     return { seo: signInPageSeo(siteUrl, appName), status: 200 };
   }
@@ -58,6 +64,10 @@ export async function resolveSeoForPath(
     return { seo: createListingPageSeo(siteUrl, appName), status: 200 };
   }
 
+  if (path === "/dashboard") {
+    return { seo: dashboardPageSeo(siteUrl, appName), status: 200 };
+  }
+
   if (path === "/my-listings") {
     return { seo: myListingsPageSeo(siteUrl, appName), status: 200 };
   }
@@ -68,6 +78,13 @@ export async function resolveSeoForPath(
 
   if (path === "/forbidden") {
     return { seo: forbiddenPageSeo(siteUrl, appName), status: 403 };
+  }
+
+  if (path === "/admin") {
+    return {
+      seo: adminPageSeo(siteUrl, appName, "/admin", "Admin overview"),
+      status: 200,
+    };
   }
 
   if (path === "/admin/reports") {

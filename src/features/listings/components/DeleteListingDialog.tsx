@@ -28,25 +28,24 @@ export function DeleteListingDialog({
   };
 
   return (
-    <>
-      {errorMessage ? (
-        <p className="sr-only" role="status">
-          {errorMessage}
-        </p>
-      ) : null}
-      <ConfirmDialog
-        cancelLabel="Keep listing"
-        confirmLabel="Delete listing"
-        description={`"${listing.title}" will be removed permanently along with its photos.`}
-        isConfirmLoading={isDeleting}
-        isDestructive
-        isOpen={isOpen}
-        title="Delete this listing?"
-        onConfirm={() => {
-          void handleConfirm();
-        }}
-        onOpenChange={onOpenChange}
-      />
-    </>
+    <ConfirmDialog
+      cancelLabel="Keep listing"
+      confirmLabel="Delete listing"
+      description={`"${listing.title}" will be removed permanently along with its photos.`}
+      errorMessage={errorMessage}
+      isConfirmLoading={isDeleting}
+      isDestructive
+      isOpen={isOpen}
+      title="Delete this listing?"
+      onConfirm={() => {
+        void handleConfirm();
+      }}
+      onOpenChange={(open) => {
+        if (!open) {
+          setErrorMessage(null);
+        }
+        onOpenChange(open);
+      }}
+    />
   );
 }

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { Icon } from "@/components/ui/Icon";
+import { CONDITION_LABELS } from "@/constants/listing.constants";
 import { listingDetailsPath } from "@/constants/route.constants";
 import { ListingStatusBadge } from "@/features/listings/components/ListingStatusBadge";
 import type { ListingCardProps } from "@/features/listings/types/listing.interfaces";
@@ -11,41 +13,46 @@ export function ListingCard({ listing }: ListingCardProps) {
   return (
     <article className="h-full">
       <Link
-        className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-campus-ink/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-32px_oklch(0.22_0.04_255/0.55)]"
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_12px_32px_-18px_oklch(0.2_0.03_260/0.38)]"
         to={detailPath}
       >
-        <div className="relative aspect-[4/5] overflow-hidden bg-campus-mist">
+        <div className="relative aspect-[4/3] overflow-hidden bg-campus-mist">
           {cover ? (
             <img
               alt={cover.altText}
-              className="size-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
               decoding="async"
-              height={480}
+              height={360}
               loading="lazy"
               src={cover.url}
-              width={384}
+              width={480}
             />
           ) : (
-            <div className="flex size-full items-end bg-[radial-gradient(circle_at_30%_20%,oklch(0.93_0.02_88),oklch(0.86_0.02_88))] p-4">
-              <span className="font-display text-2xl text-campus-ink/60">
-                No photo
-              </span>
+            <div className="flex size-full items-center justify-center bg-surface-subtle text-campus-ink/35">
+              <Icon className="size-10" name="image" />
             </div>
           )}
-          <div className="absolute left-3 top-3">
-            <ListingStatusBadge status={listing.status} />
+          <div className="absolute left-2.5 top-2.5">
+            <ListingStatusBadge className="bg-white/95 shadow-sm backdrop-blur-sm" status={listing.status} />
           </div>
-          <p className="absolute bottom-2 left-2 rounded-full bg-campus-paper/95 px-2.5 py-1 text-xs font-semibold text-campus-ink sm:bottom-3 sm:left-3 sm:px-3 sm:text-sm">
+        </div>
+        <div className="flex flex-1 flex-col gap-1.5 p-3.5 sm:p-4">
+          <p className="text-base font-semibold tabular-nums tracking-tight text-campus-ink sm:text-lg">
             {formatMoney(listing.price, listing.currencyCode)}
           </p>
-        </div>
-        <div className="flex flex-1 flex-col gap-2 px-3 py-3 sm:px-4 sm:py-4">
-          <h2 className="font-display line-clamp-2 text-base leading-snug tracking-tight text-campus-ink sm:text-xl">
+          <h2 className="line-clamp-2 text-sm font-medium leading-snug text-campus-ink transition-colors group-hover:text-brand-700 sm:text-[15px]">
             {listing.title}
           </h2>
-          <p className="mt-auto truncate text-xs text-campus-ink/70 sm:text-sm">
-            {listing.categoryName} · {listing.locationLabel}
-          </p>
+          <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xs text-campus-ink/60">
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <Icon className="size-3.5 shrink-0" name="mapPin" />
+              <span className="truncate">{listing.locationLabel}</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span aria-hidden className="size-1 rounded-full bg-campus-ink/25" />
+              {CONDITION_LABELS[listing.condition]}
+            </span>
+          </div>
         </div>
       </Link>
     </article>

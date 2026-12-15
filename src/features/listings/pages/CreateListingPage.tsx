@@ -1,8 +1,9 @@
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MIN_LISTING_IMAGES } from "@/constants/app.constants";
-import { listingDetailsPath } from "@/constants/route.constants";
+import { listingDetailsPath, ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { ListingDraftPreview } from "@/features/listings/components/ListingDraftPreview";
@@ -27,6 +28,12 @@ const EMPTY_DRAFT: ListingDraft = {
   locationLabel: "",
   photoUrls: [],
 };
+
+const SELLER_TIPS = [
+  "Use natural light and show any wear honestly.",
+  "Mention pickup spots or campus delivery in the description.",
+  "Keep contact details reachable — buyers act fast.",
+] as const;
 
 export function CreateListingPage() {
   const navigate = useNavigate();
@@ -87,13 +94,19 @@ export function CreateListingPage() {
   return (
     <>
       <DocumentHead seo={createListingPageSeo(siteUrl, appName)} />
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,42rem)_minmax(16rem,20rem)]">
-        <div>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,42rem)_minmax(16rem,20rem)] lg:gap-10">
+        <div className="min-w-0">
           <PageHeader
+            breadcrumbs={[
+              { label: "Dashboard", to: ROUTES.dashboard },
+              { label: "My listings", to: ROUTES.myListings },
+              { label: "New listing" },
+            ]}
             description="Name the item, set a naira price, and add one or two photos. Buyers contact you directly."
+            eyebrow="Sell on campus"
             title="Post a listing"
           />
-          <div className="panel p-5 md:p-8">
+          <div className="panel mt-6 p-5 md:p-8">
             <ListingForm
               categories={categories}
               isCategoriesLoading={isCategoriesLoading}
@@ -104,7 +117,24 @@ export function CreateListingPage() {
             />
           </div>
         </div>
-        <ListingDraftPreview draft={draft} />
+
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          <ListingDraftPreview draft={draft} />
+          <div className="panel p-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-campus-ink">
+              <Icon className="size-4 text-brand-600" name="sparkles" />
+              Tips for a fast sale
+            </h2>
+            <ul className="mt-3 space-y-2.5">
+              {SELLER_TIPS.map((tip) => (
+                <li key={tip} className="flex gap-2 text-xs leading-relaxed text-campus-ink/65">
+                  <Icon className="mt-0.5 size-3.5 shrink-0 text-emerald-600" name="check" />
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
       </div>
     </>
   );

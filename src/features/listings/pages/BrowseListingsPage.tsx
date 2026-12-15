@@ -2,6 +2,7 @@ import { Button } from "@heroui/react";
 import { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { Icon } from "@/components/ui/Icon";
 import { SORT_LABELS } from "@/constants/listing.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useCategories } from "@/features/categories/hooks/useCategories";
@@ -10,7 +11,10 @@ import { ListingGrid } from "@/features/listings/components/ListingGrid";
 import { ListingSearch } from "@/features/listings/components/ListingSearch";
 import { useListings } from "@/features/listings/hooks/useListings";
 import type { ListingFilters as ListingFiltersState } from "@/features/listings/types/listing.interfaces";
-import type { ListingAvailabilityFilter, ListingSortOption } from "@/features/listings/types/listing.types";
+import type {
+  ListingAvailabilityFilter,
+  ListingSortOption,
+} from "@/features/listings/types/listing.types";
 import { useDebounce } from "@/hooks/useDebounce";
 import { browsePageSeo, DocumentHead, useSiteSeoConfig } from "@/seo";
 
@@ -41,6 +45,7 @@ export function BrowseListingsPage() {
   const [availability, setAvailability] = useState<ListingAvailabilityFilter>("active");
   const [sort, setSort] = useState<ListingSortOption>("newest");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [view, setView] = useState<"grid" | "list">("grid");
 
   const debouncedSearch = useDebounce(searchTerm, 300);
   const { categories, isLoading: isCategoriesLoading, error: categoriesError } = useCategories();
@@ -55,10 +60,14 @@ export function BrowseListingsPage() {
     [availability, categoryId, debouncedSearch, sort],
   );
 
-  const { listings, hasMore, isLoading, isLoadingMore, error, loadMore, reload } = useListings(filters);
+  const { listings, hasMore, isLoading, isLoadingMore, error, loadMore, reload } =
+    useListings(filters);
 
   const selectedCategory = categories.find((category) => category.id === categoryId);
-  const activeFilterCount = (categoryId ? 1 : 0) + (availability !== "active" ? 1 : 0);
+  const activeFilterCount =
+    (searchTerm.trim() ? 1 : 0) +
+    (categoryId ? 1 : 0) +
+    (availability !== "active" ? 1 : 0);
   const hasCustomFilters =
     searchTerm.trim().length > 0 || activeFilterCount > 0 || sort !== "newest";
 
@@ -70,6 +79,13 @@ export function BrowseListingsPage() {
   };
 
   const activeChips: ActiveChip[] = [];
+  if (searchTerm.trim()) {
+    activeChips.push({
+      key: "search",
+      label: `Search: “${searchTerm.trim()}”`,
+      onRemove: () => setSearchTerm(""),
+    });
+  }
   if (categoryId) {
     activeChips.push({
       key: "category",
@@ -84,6 +100,13 @@ export function BrowseListingsPage() {
       onRemove: () => setAvailability("active"),
     });
   }
+  if (sort !== "newest") {
+    activeChips.push({
+      key: "sort",
+      label: SORT_LABELS[sort],
+      onRemove: () => setSort("newest"),
+    });
+  }
 
   const resultLabel = isLoading
     ? "Loading the catalog…"
@@ -93,24 +116,29 @@ export function BrowseListingsPage() {
     <div className="space-y-6">
       <DocumentHead seo={browsePageSeo(siteUrl, appName, debouncedSearch || undefined)} />
 
-      <header className="flex flex-col gap-5 border-b border-campus-ink/10 pb-6 md:flex-row md:items-end md:justify-between">
+      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow">Catalog</p>
-          <h1 className="font-display mt-2 text-4xl tracking-tight text-campus-ink md:text-5xl">
-            Listings
+          <p className="eyebrow">Marketplace</p>
+          <h1 className="font-display mt-2 text-2xl tracking-tight text-campus-ink sm:text-3xl">
+            Browse listings
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-campus-ink/75 md:text-base">
-            Search active campus listings, narrow by category and availability,
-            and open a listing for price, condition, and seller contact.
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-campus-ink/60 md:text-[15px]">
+            Search active campus listings, narrow by category and availability, and open a
+            listing for price, condition, and seller contact.
           </p>
         </div>
-        <Button className="min-h-11" variant="primary" onPress={() => navigate(ROUTES.createListing)}>
+        <Button
+          className="min-h-10 w-fit"
+          variant="primary"
+          onPress={() => navigate(ROUTES.createListing)}
+        >
+          <Icon className="size-4" name="plus" />
           Post a listing
         </Button>
       </header>
 
       <div className="space-y-4">
-        <div className="rounded-2xl bg-white p-3 ring-1 ring-campus-ink/5 sm:p-4">
+        <div className="panel p-3 sm:p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <ListingSearch
@@ -120,33 +148,35 @@ export function BrowseListingsPage() {
               />
             </div>
             <div className="flex items-center gap-2">
-              <div className="min-w-0 flex-1 sm:w-52 sm:flex-none">
+              <div className="min-w-0 flex-1 sm:w-48 sm:flex-none">
                 <ListingSortSelect sort={sort} onSortChange={setSort} />
               </div>
               <Button
                 aria-controls="browse-filters"
                 aria-expanded={filtersOpen}
-                className="min-h-11 lg:hidden"
+                className="min-h-10 lg:hidden"
                 variant="secondary"
                 onPress={() => setFiltersOpen((open) => !open)}
               >
-                {filtersOpen ? "Hide filters" : "Filters"}
+                <Icon className="size-4" name="filter" />
+                Filters
                 {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
               </Button>
             </div>
           </div>
 
           {activeChips.length > 0 ? (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+              <span className="text-xs font-medium text-campus-ink/45">Active filters</span>
               {activeChips.map((chip) => (
                 <button
                   key={chip.key}
-                  className="inline-flex min-h-9 items-center gap-2 rounded-full bg-campus-mist/70 px-3 text-sm font-semibold text-campus-ink transition hover:bg-campus-mist"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 text-xs font-medium text-campus-ink transition hover:border-line-strong"
                   type="button"
                   onClick={chip.onRemove}
                 >
                   {chip.label}
-                  <span aria-hidden>×</span>
+                  <Icon className="size-3.5 text-campus-ink/45" name="x" />
                   <span className="sr-only">Remove filter</span>
                 </button>
               ))}
@@ -154,16 +184,19 @@ export function BrowseListingsPage() {
           ) : null}
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <div className="grid items-start gap-6 lg:grid-cols-[16.5rem_minmax(0,1fr)]">
           <aside
-            className={`${filtersOpen ? "block" : "hidden"} rounded-2xl bg-white p-4 ring-1 ring-campus-ink/5 lg:sticky lg:top-28 lg:block`}
+            className={`${filtersOpen ? "block" : "hidden"} panel p-4 lg:sticky lg:top-24 lg:block`}
             id="browse-filters"
           >
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="meta-label">Refine</h2>
+            <div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-campus-ink">
+                <Icon className="size-4 text-campus-ink/50" name="filter" />
+                Filters
+              </h2>
               {hasCustomFilters ? (
                 <button
-                  className="rounded-sm text-sm font-semibold text-campus-ink underline-offset-4 hover:underline"
+                  className="rounded-sm text-xs font-semibold text-brand-700 underline-offset-4 hover:underline"
                   type="button"
                   onClick={resetFilters}
                 >
@@ -185,7 +218,7 @@ export function BrowseListingsPage() {
             />
             <Button
               fullWidth
-              className="mt-4 min-h-11 lg:hidden"
+              className="mt-5 min-h-10 lg:hidden"
               variant="primary"
               onPress={() => setFiltersOpen(false)}
             >
@@ -193,18 +226,52 @@ export function BrowseListingsPage() {
             </Button>
           </aside>
 
-          <section aria-label="Listing results" className="space-y-4">
-            <div className="flex flex-col gap-2 rounded-2xl bg-white px-4 py-3 ring-1 ring-campus-ink/5 sm:flex-row sm:items-center sm:justify-between">
-              <p aria-live="polite" className="text-sm font-semibold text-campus-ink">
-                {resultLabel}
-              </p>
-              <p className="text-sm text-campus-ink/70">
-                {AVAILABILITY_LABELS[availability]}
-                {" · "}
-                {selectedCategory?.name ?? "All categories"}
-                {" · "}
-                {SORT_LABELS[sort]}
-              </p>
+          <section aria-label="Listing results" className="min-w-0 space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p aria-live="polite" className="text-sm font-semibold text-campus-ink">
+                  {resultLabel}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-campus-ink/55">
+                  {AVAILABILITY_LABELS[availability]}
+                  {" · "}
+                  {selectedCategory?.name ?? "All categories"}
+                  {" · "}
+                  {SORT_LABELS[sort]}
+                </p>
+              </div>
+              <div
+                aria-label="Result layout"
+                className="hidden items-center gap-1 rounded-lg border border-line bg-white p-1 sm:inline-flex"
+                role="group"
+              >
+                <button
+                  aria-label="Grid view"
+                  aria-pressed={view === "grid"}
+                  className={`inline-flex size-8 items-center justify-center rounded-md transition ${
+                    view === "grid"
+                      ? "bg-campus-ink text-white"
+                      : "text-campus-ink/50 hover:bg-surface-subtle hover:text-campus-ink"
+                  }`}
+                  type="button"
+                  onClick={() => setView("grid")}
+                >
+                  <Icon className="size-4" name="grid" />
+                </button>
+                <button
+                  aria-label="List view"
+                  aria-pressed={view === "list"}
+                  className={`inline-flex size-8 items-center justify-center rounded-md transition ${
+                    view === "list"
+                      ? "bg-campus-ink text-white"
+                      : "text-campus-ink/50 hover:bg-surface-subtle hover:text-campus-ink"
+                  }`}
+                  type="button"
+                  onClick={() => setView("list")}
+                >
+                  <Icon className="size-4" name="list" />
+                </button>
+              </div>
             </div>
 
             {categoriesError ? (
@@ -226,18 +293,25 @@ export function BrowseListingsPage() {
               emptyTitle={hasCustomFilters ? "No matching listings" : "No listings yet"}
               isLoading={isLoading}
               listings={listings}
+              view={view}
             />
 
             {hasMore ? (
-              <div className="flex justify-center pt-1">
+              <div className="flex justify-center pt-2">
                 <Button
                   isDisabled={isLoadingMore}
                   variant="secondary"
                   onPress={() => void loadMore()}
                 >
-                  {isLoadingMore ? "Loading…" : "Load more"}
+                  {isLoadingMore ? "Loading…" : "Load more listings"}
                 </Button>
               </div>
+            ) : null}
+
+            {!isLoading && !hasMore && listings.length > 0 ? (
+              <p className="pt-2 text-center text-xs text-campus-ink/45">
+                You have reached the end of the results.
+              </p>
             ) : null}
           </section>
         </div>

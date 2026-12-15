@@ -12,6 +12,7 @@ import {
   buildListingSsrHtml,
   buildMemberSsrHtml,
   buildPrivateSsrHtml,
+  buildSafetySsrHtml,
 } from "@/seo/ssrContent";
 import { truncatePlainText } from "@/seo/escapeHtml";
 import type {
@@ -59,6 +60,25 @@ export function browsePageSeo(
         ]),
       ],
       ssrHtml: buildBrowseSsrHtml(appName, trimmedQuery),
+    },
+    siteUrl,
+    appName,
+  );
+}
+
+export function safetyPageSeo(siteUrl: string, appName: string): ResolvedPageSeo {
+  return resolvePageSeo(
+    {
+      title: "Trust & safety",
+      description: `Safety guidelines, safe meetup spots, prohibited items, and reporting steps for ${appName}.`,
+      path: "/safety",
+      jsonLd: [
+        buildBreadcrumbJsonLd(siteUrl, [
+          { name: "Home", path: "/" },
+          { name: "Trust & safety", path: "/safety" },
+        ]),
+      ],
+      ssrHtml: buildSafetySsrHtml(appName),
     },
     siteUrl,
     appName,
@@ -239,6 +259,16 @@ export function editListingPageSeo(
     "Edit listing",
     `Edit your campus listing on ${appName}.`,
     `/listings/${listingId}/edit`,
+    siteUrl,
+    appName,
+  );
+}
+
+export function dashboardPageSeo(siteUrl: string, appName: string): ResolvedPageSeo {
+  return privatePage(
+    "Dashboard",
+    `Seller workspace for ${appName}.`,
+    "/dashboard",
     siteUrl,
     appName,
   );

@@ -55,9 +55,12 @@ export function ReportListingForm({ listingId, reporterUid, onRequireSignIn }: R
   };
 
   return (
-    <form className="mt-4 space-y-4" onSubmit={handleSubmit} noValidate>
+    <form className="space-y-4" onSubmit={handleSubmit} noValidate>
       {success ? (
-        <SuccessMessage message="Thanks — moderators will review your report." title="Report submitted" />
+        <SuccessMessage
+          message="Thanks — moderators will review your report."
+          title="Report submitted"
+        />
       ) : null}
       {formError ? <FormError message={formError} /> : null}
 
@@ -84,11 +87,20 @@ export function ReportListingForm({ listingId, reporterUid, onRequireSignIn }: R
 
       <TextField fullWidth isInvalid={Boolean(fieldErrors.details)}>
         <Label>Details (optional)</Label>
-        <TextArea value={details} onChange={(event) => setDetails(event.target.value)} />
+        <TextArea
+          placeholder="Describe what is misleading, prohibited, or unsafe about this listing."
+          value={details}
+          onChange={(event) => setDetails(event.target.value)}
+        />
         {fieldErrors.details ? <FieldError>{fieldErrors.details}</FieldError> : null}
       </TextField>
 
-      <Button isDisabled={isSubmitting} type="submit" variant="secondary">
+      <Button
+        className="min-h-10 w-full sm:w-auto"
+        isDisabled={isSubmitting}
+        type="submit"
+        variant="primary"
+      >
         {isSubmitting ? "Submitting…" : "Submit report"}
       </Button>
     </form>

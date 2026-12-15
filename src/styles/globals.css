@@ -2,25 +2,64 @@
 @import "@heroui/styles";
 
 @theme {
-  --font-sans: "Manrope", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-campus-ink: oklch(0.24 0.03 255);
-  --color-campus-paper: oklch(0.975 0.012 88);
-  --color-campus-mist: oklch(0.9 0.012 88);
-  --color-campus-leaf: oklch(0.46 0.09 158);
-  --color-campus-leaf-deep: oklch(0.36 0.08 158);
-  --color-campus-amber: oklch(0.72 0.13 78);
-  --color-campus-copper: oklch(0.58 0.12 55);
-  --color-campus-copper-deep: oklch(0.44 0.11 55);
-  --color-campus-sky: oklch(0.62 0.08 230);
+  /* Brand palette (kept under the campus-* names so existing utilities map cleanly) */
+  --color-campus-ink: oklch(0.215 0.032 264);
+  --color-campus-paper: oklch(0.982 0.003 250);
+  --color-campus-mist: oklch(0.925 0.008 255);
+  --color-campus-leaf: oklch(0.55 0.19 255);
+  --color-campus-leaf-deep: oklch(0.43 0.17 258);
+  --color-campus-amber: oklch(0.8 0.14 80);
+  --color-campus-copper: oklch(0.58 0.14 58);
+  --color-campus-copper-deep: oklch(0.47 0.12 52);
+  --color-campus-sky: oklch(0.62 0.12 235);
+
+  /* Enterprise surface + border tokens */
+  --color-surface: oklch(1 0 0);
+  --color-surface-subtle: oklch(0.972 0.004 255);
+  --color-line: oklch(0.905 0.008 255);
+  --color-line-strong: oklch(0.82 0.012 255);
+
+  /* Brand scale for accents, chips, and focus states */
+  --color-brand-50: oklch(0.965 0.017 255);
+  --color-brand-100: oklch(0.93 0.035 255);
+  --color-brand-200: oklch(0.86 0.07 255);
+  --color-brand-500: oklch(0.58 0.19 255);
+  --color-brand-600: oklch(0.5 0.19 258);
+  --color-brand-700: oklch(0.42 0.17 260);
 }
 
 :root {
-  --accent: oklch(0.32 0.04 255);
-  --accent-foreground: oklch(0.98 0.01 88);
-  --background: oklch(0.975 0.012 88);
-  --foreground: oklch(0.24 0.03 255);
+  /* HeroUI theme overrides */
+  --accent: oklch(0.52 0.19 258);
+  --accent-foreground: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.025 255);
+  --accent-soft-foreground: oklch(0.42 0.17 260);
+  --background: oklch(0.982 0.003 250);
+  --foreground: oklch(0.215 0.032 264);
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.215 0.032 264);
+  --surface-secondary: oklch(0.968 0.004 255);
+  --surface-tertiary: oklch(0.94 0.006 255);
+  --overlay: oklch(1 0 0);
+  --overlay-foreground: oklch(0.215 0.032 264);
+  --muted: oklch(0.52 0.022 260);
+  --default: oklch(0.955 0.006 255);
+  --default-foreground: oklch(0.215 0.032 264);
+  --border: oklch(0.905 0.008 255);
+  --separator: oklch(0.925 0.006 255);
+  --field-background: oklch(1 0 0);
+  --field-foreground: oklch(0.215 0.032 264);
+  --field-placeholder: oklch(0.58 0.022 260);
+  --field-border-width: 1px;
+  --field-border: oklch(0.895 0.008 255);
+  --focus: var(--accent);
+  --link: oklch(0.44 0.17 260);
+  --radius: 0.5rem;
+  --field-radius: 0.5rem;
   color-scheme: light;
 }
 
@@ -41,22 +80,32 @@ body {
   background: var(--color-campus-paper);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 ::selection {
-  background: oklch(0.46 0.09 158 / 0.22);
+  background: oklch(0.55 0.19 255 / 0.18);
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
+  font-weight: 650;
+  letter-spacing: -0.022em;
 }
 
 .panel {
-  border-radius: 1.5rem;
-  border: none;
-  background: white;
-  box-shadow: 0 18px 50px -36px oklch(0.22 0.04 255 / 0.7);
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  box-shadow:
+    0 1px 2px oklch(0.2 0.03 260 / 0.04),
+    0 1px 1px oklch(0.2 0.03 260 / 0.02);
+}
+
+.panel-flat {
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
 }
 
 /* Shared small-label typography. Keeps contrast above WCAG 4.5:1 on paper/white. */
@@ -64,35 +113,35 @@ body {
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: oklch(0.24 0.03 255 / 0.68);
+  color: oklch(0.42 0.02 260);
 }
 
 .eyebrow {
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-campus-leaf);
+  color: var(--color-campus-leaf-deep);
 }
 
 .meta-label-light {
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: oklch(0.98 0.01 88 / 0.78);
+  color: oklch(0.92 0.01 255 / 0.78);
 }
 
 .skeleton {
   background: linear-gradient(
     90deg,
-    oklch(0.9 0.012 88 / 0.7) 25%,
-    oklch(0.95 0.01 88 / 0.9) 37%,
-    oklch(0.9 0.012 88 / 0.7) 63%
+    oklch(0.92 0.006 255 / 0.75) 25%,
+    oklch(0.965 0.004 255 / 0.95) 37%,
+    oklch(0.92 0.006 255 / 0.75) 63%
   );
   background-size: 400% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
@@ -105,6 +154,21 @@ body {
   to {
     background-position: 0 50%;
   }
+}
+
+/* Subtle grid pattern used on dark brand surfaces */
+.app-grid {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.app-grid-light {
+  background-image:
+    linear-gradient(to right, oklch(0.215 0.032 264 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.215 0.032 264 / 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 /* Server-injected crawler content; removed after SPA hydration. */
@@ -122,7 +186,7 @@ body {
 
 :focus-visible {
   outline: 2px solid var(--color-campus-leaf);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .auth-action-mark {

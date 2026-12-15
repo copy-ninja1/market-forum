@@ -21,9 +21,12 @@ import {
 } from "@/features/listings";
 import { ProfilePage } from "@/features/profiles/pages/ProfilePage";
 import { PublicMemberPage } from "@/features/profiles/pages/PublicMemberPage";
+import { AdminOverviewPage } from "@/pages/AdminOverviewPage";
 import { ForbiddenPage } from "@/pages/ForbiddenPage";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { SafetyPage } from "@/pages/SafetyPage";
+import { SellerDashboardPage } from "@/pages/SellerDashboardPage";
 
 export const appRouter = createBrowserRouter([
   {
@@ -32,10 +35,12 @@ export const appRouter = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "browse", element: <BrowseListingsPage /> },
+      { path: "safety", element: <SafetyPage /> },
       { path: "forbidden", element: <ForbiddenPage /> },
       {
         element: <ProtectedRoute />,
         children: [
+          { path: "dashboard", element: <SellerDashboardPage /> },
           { path: "listings/new", element: <CreateListingPage /> },
           { path: "listings/:listingId/edit", element: <EditListingPage /> },
           { path: "my-listings", element: <MyListingsPage /> },
@@ -64,6 +69,7 @@ export const appRouter = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
+          { path: "/admin", element: <AdminOverviewPage /> },
           { path: "/admin/reports", element: <ModerationQueuePage /> },
           { path: "/admin/categories", element: <AdminCategoriesPage /> },
         ],

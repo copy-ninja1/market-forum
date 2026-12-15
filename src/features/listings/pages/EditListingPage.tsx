@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { Button } from "@heroui/react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { Icon } from "@/components/ui/Icon";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { listingDetailsPath, ROUTES } from "@/constants/route.constants";
@@ -105,14 +106,25 @@ export function EditListingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="mx-auto max-w-3xl">
       <DocumentHead seo={seo} />
       <PageHeader
+        actions={
+          <Button variant="secondary" onPress={() => navigate(listingDetailsPath(listing.id))}>
+            <Icon className="size-4" name="eye" />
+            View listing
+          </Button>
+        }
+        breadcrumbs={[
+          { label: "Dashboard", to: ROUTES.dashboard },
+          { label: "My listings", to: ROUTES.myListings },
+          { label: "Edit listing" },
+        ]}
         description="Update details, photos, or the contact method buyers will see."
-        eyebrow="Your listing"
+        eyebrow="Seller workspace"
         title="Edit listing"
       />
-      <div className="panel p-5 md:p-8">
+      <div className="panel mt-6 p-5 md:p-8">
         <ListingForm
           categories={categories}
           existingImages={listing.images}

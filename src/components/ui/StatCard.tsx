@@ -1,15 +1,41 @@
+import { Icon, type IconName } from "@/components/ui/Icon";
+
+type StatCardTone = "brand" | "neutral" | "success" | "warning" | "danger";
+
+const TONE_CLASSES: Record<StatCardTone, string> = {
+  brand: "bg-brand-50 text-brand-700 ring-brand-100",
+  neutral: "bg-surface-subtle text-campus-ink/75 ring-line",
+  success: "bg-emerald-50 text-emerald-700 ring-emerald-100",
+  warning: "bg-amber-50 text-amber-700 ring-amber-100",
+  danger: "bg-red-50 text-red-700 ring-red-100",
+};
+
 type StatCardProps = {
   readonly label: string;
   readonly value: string | number;
   readonly hint?: string;
+  readonly icon?: IconName;
+  readonly tone?: StatCardTone;
 };
 
-export function StatCard({ label, value, hint }: StatCardProps) {
+export function StatCard({ label, value, hint, icon, tone = "neutral" }: StatCardProps) {
   return (
-    <article className="panel px-5 py-4">
-      <p className="meta-label">{label}</p>
-      <p className="font-display mt-2 text-3xl tracking-tight text-campus-ink">{value}</p>
-      {hint ? <p className="mt-1 text-sm text-campus-ink/70">{hint}</p> : null}
+    <article className="panel flex items-start justify-between gap-4 px-4 py-4 sm:px-5">
+      <div className="min-w-0">
+        <p className="meta-label">{label}</p>
+        <p className="font-display mt-2 text-2xl tabular-nums tracking-tight text-campus-ink sm:text-[1.75rem]">
+          {value}
+        </p>
+        {hint ? <p className="mt-1 text-xs leading-relaxed text-campus-ink/60 sm:text-sm">{hint}</p> : null}
+      </div>
+      {icon ? (
+        <span
+          aria-hidden
+          className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 ${TONE_CLASSES[tone]}`}
+        >
+          <Icon className="size-5" name={icon} />
+        </span>
+      ) : null}
     </article>
   );
 }

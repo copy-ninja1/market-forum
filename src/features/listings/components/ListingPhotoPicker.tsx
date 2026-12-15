@@ -1,5 +1,6 @@
 import { Button } from "@heroui/react";
 import { useState, type DragEvent } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { MAX_LISTING_IMAGES, MIN_LISTING_IMAGES } from "@/constants/app.constants";
 import type { ListingImage } from "@/features/listings/types/listing.interfaces";
 import { formatImageSize } from "@/utils/image.utils";
@@ -18,14 +19,6 @@ type ListingPhotoPickerProps = {
   readonly onRemovePreview: (id: string) => void;
   readonly onRemoveRetained: (storagePath: string) => void;
 };
-
-function RemoveIcon() {
-  return (
-    <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 16 16">
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-    </svg>
-  );
-}
 
 export function ListingPhotoPicker({
   retainedImages,
@@ -55,17 +48,20 @@ export function ListingPhotoPicker({
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-sm font-semibold text-campus-ink">Photos</p>
-        <p className="text-sm tabular-nums text-campus-ink/75">
+        <div>
+          <p className="text-lg font-semibold text-campus-ink">Photos</p>
+          <p className="mt-1 max-w-prose text-sm leading-relaxed text-campus-ink/65">
+            Add at least {MIN_LISTING_IMAGES} photo, up to {MAX_LISTING_IMAGES}. Photos are
+            resized and saved as WebP before upload. The first photo is the cover.
+          </p>
+        </div>
+        <p className="shrink-0 rounded-md border border-line bg-surface-subtle px-2 py-0.5 text-xs font-semibold tabular-nums text-campus-ink/70">
           {total}/{MAX_LISTING_IMAGES}
         </p>
       </div>
-      <p className="max-w-prose text-sm leading-relaxed text-campus-ink">
-        Add at least {MIN_LISTING_IMAGES} photo, up to {MAX_LISTING_IMAGES}. They are resized
-        and saved as WebP before upload, and shown as the cover in browse.
-      </p>
+
       <div
-        className={`grid grid-cols-2 gap-3 sm:max-w-md ${isDragging ? "rounded-2xl outline outline-2 outline-offset-4 outline-campus-leaf" : ""}`}
+        className={`grid grid-cols-2 gap-3 sm:max-w-md ${isDragging ? "rounded-xl outline outline-2 outline-offset-4 outline-brand-500" : ""}`}
         onDragLeave={() => setIsDragging(false)}
         onDragOver={(event) => {
           event.preventDefault();
@@ -74,52 +70,52 @@ export function ListingPhotoPicker({
         onDrop={handleDrop}
       >
         {retainedImages.map((image) => (
-          <figure key={image.storagePath} className="relative">
+          <figure key={image.storagePath} className="relative overflow-hidden rounded-xl">
             <img
               alt={image.altText}
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              height={320}
+              className="aspect-[4/3] w-full object-cover"
+              height={240}
               src={image.url}
-              width={256}
+              width={320}
             />
             <Button
               aria-label={`Remove ${image.altText}`}
-              className="absolute right-2 top-2 size-11 min-w-11 rounded-full bg-campus-paper px-0 text-campus-ink"
+              className="absolute right-2 top-2 size-9 min-w-9 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
               size="sm"
               variant="secondary"
               onPress={() => onRemoveRetained(image.storagePath)}
             >
-              <RemoveIcon />
+              <Icon className="size-4" name="x" />
             </Button>
           </figure>
         ))}
         {previews.map((preview) => (
-          <figure key={preview.id} className="relative">
+          <figure key={preview.id} className="relative overflow-hidden rounded-xl">
             <img
               alt=""
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-              height={320}
+              className="aspect-[4/3] w-full object-cover"
+              height={240}
               src={preview.url}
-              width={256}
+              width={320}
             />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-campus-paper px-2.5 py-1 text-xs tabular-nums text-campus-ink">
+            <figcaption className="absolute bottom-2 left-2 rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-medium tabular-nums text-campus-ink shadow-sm">
               WebP · {formatImageSize(preview.file.size)}
             </figcaption>
             <Button
               aria-label="Remove new photo"
-              className="absolute right-2 top-2 size-11 min-w-11 rounded-full bg-campus-paper px-0 text-campus-ink"
+              className="absolute right-2 top-2 size-9 min-w-9 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
               size="sm"
               variant="secondary"
               onPress={() => onRemovePreview(preview.id)}
             >
-              <RemoveIcon />
+              <Icon className="size-4" name="x" />
             </Button>
           </figure>
         ))}
         {canAdd ? (
           <label
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-campus-ink/25 bg-campus-paper px-4 text-center text-campus-ink hover:border-campus-leaf ${
-              total === 0 ? "col-span-2 min-h-48" : "aspect-[4/5]"
+            className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line-strong bg-surface-subtle px-4 text-center text-campus-ink transition hover:border-brand-500 hover:bg-brand-50 ${
+              total === 0 ? "col-span-2 min-h-44" : "aspect-[4/3]"
             }`}
           >
             <input
@@ -132,8 +128,11 @@ export function ListingPhotoPicker({
                 event.target.value = "";
               }}
             />
+            <span className="inline-flex size-9 items-center justify-center rounded-lg bg-white text-campus-ink/65 ring-1 ring-line">
+              <Icon className="size-4" name="upload" />
+            </span>
             <span className="text-sm font-semibold">Add photo</span>
-            <span className="mt-1 text-sm text-campus-ink/75">JPEG, PNG, or WebP</span>
+            <span className="text-xs text-campus-ink/55">JPEG, PNG, or WebP</span>
           </label>
         ) : null}
         {isPreparing ? (

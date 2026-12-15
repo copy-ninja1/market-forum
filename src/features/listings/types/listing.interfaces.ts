@@ -74,6 +74,7 @@ export interface ListingCardProps {
 export interface ListingGridProps {
   readonly listings: readonly Listing[];
   readonly isLoading?: boolean;
+  readonly view?: "grid" | "list";
   readonly emptyTitle?: string;
   readonly emptyDescription?: string;
   readonly emptyAction?: ReactNode;

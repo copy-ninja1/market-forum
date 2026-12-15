@@ -11,6 +11,7 @@ export function ConfirmDialog({
   onConfirm,
   isConfirmLoading = false,
   isDestructive = false,
+  errorMessage,
 }: ConfirmDialogProps) {
   const handleConfirm = () => {
     onConfirm();
@@ -28,6 +29,11 @@ export function ConfirmDialog({
                 {description ? <p className="text-sm text-muted">{description}</p> : null}
               </div>
             </AlertDialog.Header>
+            {errorMessage ? (
+              <p className="px-4 text-sm font-medium text-red-600" role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
             <AlertDialog.Footer className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <AlertDialog.CloseTrigger>
                 <Button variant="secondary" isDisabled={isConfirmLoading}>
@@ -39,7 +45,7 @@ export function ConfirmDialog({
                 isDisabled={isConfirmLoading}
                 onPress={handleConfirm}
               >
-                {confirmLabel}
+                {isConfirmLoading ? "Working…" : confirmLabel}
               </Button>
             </AlertDialog.Footer>
           </AlertDialog.Dialog>

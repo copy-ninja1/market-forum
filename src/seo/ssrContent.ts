@@ -66,6 +66,21 @@ export function buildMemberSsrHtml(member: PublicMemberSeoSource): string {
 </article>`.trim();
 }
 
+export function buildSafetySsrHtml(appName: string): string {
+  return `
+<article class="seo-ssr">
+  <h1>Trust &amp; safety on ${escapeHtml(appName)}</h1>
+  <p>Meetup guidance, prohibited items, reporting steps, and account safety tips for campus buyers and sellers.</p>
+  <h2>Before you meet</h2>
+  <ul>
+    <li>Meet in a busy, well-lit public campus location during daylight.</li>
+    <li>Bring a friend and inspect items before paying.</li>
+    <li>Never send advance payments or share login codes.</li>
+  </ul>
+  <p><a href="/browse">Browse campus listings</a></p>
+</article>`.trim();
+}
+
 export function buildPrivateSsrHtml(title: string): string {
   return `
 <article class="seo-ssr">

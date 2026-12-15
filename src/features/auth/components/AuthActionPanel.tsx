@@ -209,7 +209,7 @@ export function AuthActionPanel() {
     return (
       <div className="space-y-3" aria-busy="true" aria-live="polite">
         <AuthActionStatusMark variant="loading" />
-        <h1 className="font-display text-4xl tracking-tight text-campus-ink">
+        <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">
           Opening your link
         </h1>
         <p className="text-sm leading-relaxed text-campus-ink/70">
@@ -224,7 +224,7 @@ export function AuthActionPanel() {
       <div className="space-y-5">
         <AuthActionStatusMark variant="error" />
         <div className="space-y-2">
-          <h1 className="font-display text-4xl tracking-tight text-campus-ink">
+          <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">
             Link not recognized
           </h1>
           <p className="text-sm leading-relaxed text-campus-ink/70">
@@ -256,7 +256,7 @@ export function AuthActionPanel() {
       <div className="space-y-5">
         <AuthActionStatusMark variant="error" />
         <div className="space-y-2">
-          <h1 className="font-display text-4xl tracking-tight text-campus-ink">
+          <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">
             Could not finish
           </h1>
           <p className="text-sm leading-relaxed text-campus-ink/70">
@@ -289,7 +289,7 @@ export function AuthActionPanel() {
     return (
       <form className="space-y-5" onSubmit={handlePasswordSubmit} noValidate>
         <div className="space-y-2">
-          <h1 className="font-display text-4xl tracking-tight text-campus-ink">
+          <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">
             Choose a new password
           </h1>
           <p className="text-sm leading-relaxed text-campus-ink/70">
@@ -343,7 +343,7 @@ export function AuthActionPanel() {
       <div className="space-y-5 auth-action-success">
         <AuthActionStatusMark variant="success" />
         <div className="space-y-2">
-          <h1 className="font-display text-4xl tracking-tight text-campus-ink">{copy.title}</h1>
+          <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">{copy.title}</h1>
           <p className="text-sm leading-relaxed text-campus-ink/70">{copy.body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">

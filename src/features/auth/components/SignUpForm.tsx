@@ -2,6 +2,7 @@ import { Button, Description, FieldError, Input, Label, TextField } from "@herou
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
+import { Icon } from "@/components/ui/Icon";
 import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { ROUTES } from "@/constants/route.constants";
 import { signUpSchema } from "@/features/auth/schemas/authSchemas";
@@ -45,63 +46,60 @@ export function SignUpForm() {
     <form className="space-y-5" onSubmit={handleSubmit} noValidate>
       <div className="space-y-2">
         <p className="eyebrow">Create account</p>
-        <h1 className="font-display text-4xl tracking-tight text-campus-ink">
+        <h1 className="font-display text-3xl tracking-tight text-campus-ink sm:text-4xl">
           Join the marketplace
         </h1>
-        <p className="text-sm leading-relaxed text-campus-ink/75">
-          Create a student account to post listings and report suspicious ones.
+        <p className="text-sm leading-relaxed text-campus-ink/65">
+          Create a campus account to post listings and report suspicious ones.
         </p>
       </div>
 
-      {formError ? (
-        <FormError message={formError} title="Sign up failed" />
-      ) : null}
+      {formError ? <FormError message={formError} title="Sign up failed" /> : null}
 
-      <TextField isInvalid={Boolean(fieldErrors.displayName)} isRequired fullWidth>
-        <Label>Display name</Label>
-        <Input
-          autoComplete="name"
-          name="displayName"
-          value={displayName}
-          onChange={(event) => setDisplayName(event.target.value)}
-        />
-        {fieldErrors.displayName ? (
-          <FieldError>{fieldErrors.displayName}</FieldError>
-        ) : null}
-      </TextField>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField fullWidth isInvalid={Boolean(fieldErrors.displayName)} isRequired>
+          <Label>Display name</Label>
+          <Input
+            autoComplete="name"
+            name="displayName"
+            placeholder="Ada Okafor"
+            value={displayName}
+            onChange={(event) => setDisplayName(event.target.value)}
+          />
+          {fieldErrors.displayName ? <FieldError>{fieldErrors.displayName}</FieldError> : null}
+        </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.institution)} isRequired fullWidth>
-        <Label>Institution</Label>
-        <Input
-          autoComplete="organization"
-          name="institution"
-          value={institution}
-          onChange={(event) => setInstitution(event.target.value)}
-        />
-        <Description className="text-sm text-campus-ink/70">
-          Your school or university.
-        </Description>
-        {fieldErrors.institution ? (
-          <FieldError>{fieldErrors.institution}</FieldError>
-        ) : null}
-      </TextField>
+        <TextField fullWidth isInvalid={Boolean(fieldErrors.institution)} isRequired>
+          <Label>Institution</Label>
+          <Input
+            autoComplete="organization"
+            name="institution"
+            placeholder="Your university"
+            value={institution}
+            onChange={(event) => setInstitution(event.target.value)}
+          />
+          {fieldErrors.institution ? <FieldError>{fieldErrors.institution}</FieldError> : null}
+        </TextField>
+      </div>
 
-      <TextField isInvalid={Boolean(fieldErrors.email)} isRequired fullWidth>
+      <TextField fullWidth isInvalid={Boolean(fieldErrors.email)} isRequired>
         <Label>Email</Label>
         <Input
           autoComplete="email"
           inputMode="email"
           name="email"
+          placeholder="you@campus.edu"
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-        {fieldErrors.email ? (
-          <FieldError>{fieldErrors.email}</FieldError>
-        ) : null}
+        <Description className="text-sm text-campus-ink/60">
+          Use your campus email so buyers know you are a student member.
+        </Description>
+        {fieldErrors.email ? <FieldError>{fieldErrors.email}</FieldError> : null}
       </TextField>
 
-      <TextField isInvalid={Boolean(fieldErrors.password)} isRequired fullWidth>
+      <TextField fullWidth isInvalid={Boolean(fieldErrors.password)} isRequired>
         <Label>Password</Label>
         <PasswordInput
           autoComplete="new-password"
@@ -109,27 +107,33 @@ export function SignUpForm() {
           value={password}
           onChange={setPassword}
         />
-        <Description className="text-sm text-campus-ink/70">
+        <Description className="text-sm text-campus-ink/60">
           Use at least 6 characters.
         </Description>
-        {fieldErrors.password ? (
-          <FieldError>{fieldErrors.password}</FieldError>
-        ) : null}
+        {fieldErrors.password ? <FieldError>{fieldErrors.password}</FieldError> : null}
       </TextField>
 
-      <Button className="min-h-11 w-full" type="submit" isDisabled={isSubmitting}>
+      <Button
+        className="min-h-11 w-full"
+        isDisabled={isSubmitting}
+        type="submit"
+        variant="primary"
+      >
         {isSubmitting ? "Creating account…" : "Create account"}
+        {!isSubmitting ? <Icon className="size-4" name="arrowRight" /> : null}
       </Button>
 
-      <p className="text-center text-sm text-campus-ink/75">
-        Already have an account?{" "}
-        <Link
-          className="inline-flex min-h-11 items-center font-medium text-campus-leaf hover:underline"
-          to={ROUTES.signIn}
-        >
-          Sign in
-        </Link>
-      </p>
+      <div className="border-t border-line pt-5">
+        <p className="text-center text-sm text-campus-ink/65">
+          Already have an account?{" "}
+          <Link
+            className="inline-flex min-h-9 items-center font-semibold text-brand-700 hover:text-brand-800 hover:underline"
+            to={ROUTES.signIn}
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
     </form>
   );
 }

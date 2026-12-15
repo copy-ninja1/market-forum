@@ -55,7 +55,7 @@ export function ListingPriceField({
             }}
           />
         </NumberField.Group>
-        <Description className="text-sm text-campus-ink">
+        <Description className="text-sm text-campus-ink/60">
           Nigerian naira only. Step the arrows or type an amount.
         </Description>
         {showCurrencyChangeNote ? (

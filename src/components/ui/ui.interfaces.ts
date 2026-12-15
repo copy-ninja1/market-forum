@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+import type { BreadcrumbItem } from "@/components/ui/Breadcrumbs";
+import type { IconName } from "@/components/ui/Icon";
 
 export type EmptyStateProps = {
   title: string;
   description?: string;
   action?: ReactNode;
+  icon?: IconName;
   className?: string;
 };
 
@@ -26,6 +29,7 @@ export type PageHeaderProps = {
   eyebrow?: string;
   description?: string;
   actions?: ReactNode;
+  breadcrumbs?: readonly BreadcrumbItem[];
   className?: string;
 };
 
@@ -39,6 +43,7 @@ export type ConfirmDialogProps = {
   onConfirm: () => void;
   isConfirmLoading?: boolean;
   isDestructive?: boolean;
+  errorMessage?: string | null;
 };
 
 export type FormErrorProps = {

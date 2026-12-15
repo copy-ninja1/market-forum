@@ -8,8 +8,9 @@ import {
   TextArea,
   TextField,
 } from "@heroui/react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FormError } from "@/components/feedback/FormError";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { LISTING_CURRENCY_CODE, MAX_LISTING_IMAGES } from "@/constants/app.constants";
 import {
   CONDITION_LABELS,
@@ -17,10 +18,16 @@ import {
   OWNER_EDITABLE_STATUSES,
   STATUS_LABELS,
 } from "@/constants/listing.constants";
-import { ListingPhotoPicker, type ListingPhotoPreview } from "@/features/listings/components/ListingPhotoPicker";
+import {
+  ListingPhotoPicker,
+  type ListingPhotoPreview,
+} from "@/features/listings/components/ListingPhotoPicker";
 import { ListingPriceField } from "@/features/listings/components/ListingPriceField";
 import { listingFormSchema, type ListingFormSchema } from "@/features/listings/schemas/listingSchemas";
-import type { ListingFormProps, ListingImage } from "@/features/listings/types/listing.interfaces";
+import type {
+  ListingFormProps,
+  ListingImage,
+} from "@/features/listings/types/listing.interfaces";
 import type { ContactType, ListingCondition } from "@/features/listings/types/listing.types";
 import { getErrorMessage } from "@/utils/error.utils";
 import { createObjectUrl, revokeObjectUrl } from "@/utils/file.utils";
@@ -28,6 +35,43 @@ import { listingImageCountError, prepareListingImage } from "@/utils/image.utils
 import { mapZodErrors, type FieldErrors } from "@/utils/validation.utils";
 
 const NO_EXISTING_IMAGES: readonly ListingImage[] = [];
+
+function FormSection({
+  icon,
+  step,
+  title,
+  description,
+  children,
+}: {
+  readonly icon: IconName;
+  readonly step: string;
+  readonly title: string;
+  readonly description: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <fieldset className="border-0 p-0">
+      <div className="flex items-start gap-3 border-b border-line pb-4">
+        <span
+          aria-hidden
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 ring-1 ring-brand-100"
+        >
+          <Icon className="size-5" name={icon} />
+        </span>
+        <div className="min-w-0">
+          <legend className="flex flex-wrap items-center gap-2 text-base font-semibold text-campus-ink">
+            {title}
+            <span className="rounded-md bg-surface-subtle px-1.5 py-0.5 text-[11px] font-medium text-campus-ink/45">
+              Step {step}
+            </span>
+          </legend>
+          <p className="mt-0.5 text-sm leading-relaxed text-campus-ink/60">{description}</p>
+        </div>
+      </div>
+      <div className="mt-5 space-y-4">{children}</div>
+    </fieldset>
+  );
+}
 
 function contactPlaceholder(contactType: ContactType): string {
   switch (contactType) {
@@ -242,11 +286,15 @@ export function ListingForm({
   const busyLabel = isPreparingPhotos ? "Preparing photos…" : "Saving…";
 
   return (
-    <form className="space-y-10" onSubmit={handleSubmit} noValidate>
+    <form className="space-y-8" onSubmit={handleSubmit} noValidate>
       {formError ? <FormError message={formError} /> : null}
 
-      <fieldset className="space-y-4 border-0 p-0">
-        <legend className="mb-4 text-lg font-semibold text-campus-ink">The item</legend>
+      <FormSection
+        description="Give buyers the essentials: what it is and a clear, honest description."
+        icon="tag"
+        step="1"
+        title="The item"
+      >
         <TextField fullWidth isInvalid={Boolean(fieldErrors.title)} isRequired>
           <Label>Title</Label>
           <Input
@@ -267,10 +315,14 @@ export function ListingForm({
           />
           {fieldErrors.description ? <FieldError>{fieldErrors.description}</FieldError> : null}
         </TextField>
-      </fieldset>
+      </FormSection>
 
-      <fieldset className="space-y-4 border-0 p-0">
-        <legend className="mb-4 text-lg font-semibold text-campus-ink">Details</legend>
+      <FormSection
+        description="Help buyers filter and know where to meet."
+        icon="folder"
+        step="2"
+        title="Details"
+      >
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
             <Select
@@ -311,7 +363,11 @@ export function ListingForm({
             <Select.Popover>
               <ListBox>
                 {LISTING_CONDITIONS.map((condition) => (
-                  <ListBox.Item id={condition} key={condition} textValue={CONDITION_LABELS[condition]}>
+                  <ListBox.Item
+                    id={condition}
+                    key={condition}
+                    textValue={CONDITION_LABELS[condition]}
+                  >
                     {CONDITION_LABELS[condition]}
                   </ListBox.Item>
                 ))}
@@ -329,33 +385,40 @@ export function ListingForm({
           />
           {fieldErrors.locationLabel ? <FieldError>{fieldErrors.locationLabel}</FieldError> : null}
         </TextField>
-      </fieldset>
+      </FormSection>
 
-      <ListingPriceField
-        error={fieldErrors.price}
-        showCurrencyChangeNote={showCurrencyChangeNote}
-        value={values.price}
-        onChange={(next) => updateField("price", next)}
-      />
+      <div className="border-t border-line pt-8">
+        <ListingPriceField
+          error={fieldErrors.price}
+          showCurrencyChangeNote={showCurrencyChangeNote}
+          value={values.price}
+          onChange={(next) => updateField("price", next)}
+        />
+      </div>
 
-      <ListingPhotoPicker
-        isPreparing={isPreparingPhotos}
-        previews={previews}
-        retainedImages={retainedImages}
-        onAddFiles={(files) => {
-          void addFiles(files);
-        }}
-        onRemovePreview={removePreview}
-        onRemoveRetained={(storagePath) => {
-          setRetainedImages((current) => current.filter((image) => image.storagePath !== storagePath));
-        }}
-      />
+      <div className="border-t border-line pt-8">
+        <ListingPhotoPicker
+          isPreparing={isPreparingPhotos}
+          previews={previews}
+          retainedImages={retainedImages}
+          onAddFiles={(files) => {
+            void addFiles(files);
+          }}
+          onRemovePreview={removePreview}
+          onRemoveRetained={(storagePath) => {
+            setRetainedImages((current) =>
+              current.filter((image) => image.storagePath !== storagePath),
+            );
+          }}
+        />
+      </div>
 
-      <fieldset className="space-y-4 border-0 p-0">
-        <legend className="mb-4 text-lg font-semibold text-campus-ink">How buyers reach you</legend>
-        <p className="max-w-prose text-sm leading-relaxed text-campus-ink/75">
-          This contact is public on the listing. The forum does not take payment.
-        </p>
+      <FormSection
+        description="This contact is public on the listing. The forum does not take payment."
+        icon="mail"
+        step="3"
+        title="How buyers reach you"
+      >
         <div className="grid gap-4 md:grid-cols-2">
           <Select
             fullWidth
@@ -392,39 +455,48 @@ export function ListingForm({
             {fieldErrors.contactValue ? <FieldError>{fieldErrors.contactValue}</FieldError> : null}
           </TextField>
         </div>
-      </fieldset>
+      </FormSection>
 
       {mode === "edit" ? (
-        <Select
-          fullWidth
-          selectedKey={values.status ?? "active"}
-          onSelectionChange={(key) => {
-            const next = String(key);
-            if (next === "active" || next === "sold" || next === "unavailable") {
-              updateField("status", next);
-            }
-          }}
-        >
-          <Label>Status</Label>
-          <Select.Trigger>
-            <Select.Value />
-            <Select.Indicator />
-          </Select.Trigger>
-          <Select.Popover>
-            <ListBox>
-              {OWNER_EDITABLE_STATUSES.map((status) => (
-                <ListBox.Item id={status} key={status} textValue={STATUS_LABELS[status]}>
-                  {STATUS_LABELS[status]}
-                </ListBox.Item>
-              ))}
-            </ListBox>
-          </Select.Popover>
-        </Select>
+        <div className="border-t border-line pt-8">
+          <Select
+            fullWidth
+            selectedKey={values.status ?? "active"}
+            onSelectionChange={(key) => {
+              const next = String(key);
+              if (next === "active" || next === "sold" || next === "unavailable") {
+                updateField("status", next);
+              }
+            }}
+          >
+            <Label>Status</Label>
+            <Select.Trigger>
+              <Select.Value />
+              <Select.Indicator />
+            </Select.Trigger>
+            <Select.Popover>
+              <ListBox>
+                {OWNER_EDITABLE_STATUSES.map((status) => (
+                  <ListBox.Item id={status} key={status} textValue={STATUS_LABELS[status]}>
+                    {STATUS_LABELS[status]}
+                  </ListBox.Item>
+                ))}
+              </ListBox>
+            </Select.Popover>
+          </Select>
+        </div>
       ) : null}
 
-      <Button className="min-h-11 w-full md:w-auto" isDisabled={submitDisabled} type="submit">
-        {submitDisabled ? busyLabel : resolvedSubmitLabel}
-      </Button>
+      <div className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-end">
+        <Button
+          className="min-h-11 w-full sm:w-auto"
+          isDisabled={submitDisabled}
+          type="submit"
+          variant="primary"
+        >
+          {submitDisabled ? busyLabel : resolvedSubmitLabel}
+        </Button>
+      </div>
     </form>
   );
 }

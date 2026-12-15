@@ -5,10 +5,10 @@ type AuthActionStatusMarkProps = {
 export function AuthActionStatusMark({ variant }: AuthActionStatusMarkProps) {
   const tone =
     variant === "success"
-      ? "bg-campus-leaf/12 text-campus-leaf"
+      ? "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"
       : variant === "error"
-        ? "bg-campus-copper/12 text-campus-copper"
-        : "bg-campus-mist text-campus-ink/70";
+        ? "bg-rose-50 text-rose-600 ring-1 ring-rose-100"
+        : "bg-surface-subtle text-campus-ink/60 ring-1 ring-line";
 
   return (
     <div

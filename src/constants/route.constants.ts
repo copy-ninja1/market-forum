@@ -1,6 +1,8 @@
 export const ROUTES = {
   home: "/",
   browse: "/browse",
+  safety: "/safety",
+  dashboard: "/dashboard",
   listingDetails: "/listings/:listingId",
   createListing: "/listings/new",
   editListing: "/listings/:listingId/edit",
@@ -11,6 +13,7 @@ export const ROUTES = {
   authAction: "/auth/action",
   profile: "/profile",
   member: "/members/:uid",
+  adminOverview: "/admin",
   adminReports: "/admin/reports",
   adminCategories: "/admin/categories",
   forbidden: "/forbidden",

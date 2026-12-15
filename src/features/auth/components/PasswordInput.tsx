@@ -14,7 +14,7 @@ export function PasswordInput({ name, value, autoComplete, onChange }: PasswordI
   return (
     <div className="relative">
       <Input
-        className="pr-20"
+        className="pr-18"
         autoComplete={autoComplete}
         name={name}
         type={visible ? "text" : "password"}
@@ -24,7 +24,7 @@ export function PasswordInput({ name, value, autoComplete, onChange }: PasswordI
       <button
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
-        className="absolute inset-y-0 right-1 flex items-center rounded-full px-3 text-xs font-semibold text-campus-ink/80 hover:text-campus-ink"
+        className="absolute inset-y-0 right-1.5 flex items-center rounded-md px-2.5 text-xs font-semibold text-campus-ink/60 transition hover:text-campus-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         type="button"
         onClick={() => setVisible((current) => !current)}
       >

@@ -61,15 +61,15 @@ export function ListingImageGallery({ images, title }: ListingImageGalleryProps)
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/5] items-end rounded-3xl bg-[radial-gradient(circle_at_30%_20%,oklch(0.94_0.02_88),oklch(0.86_0.02_88))] p-6">
-        <p className="font-display text-4xl text-campus-ink/60">No photos yet</p>
+      <div className="flex aspect-[4/5] items-end rounded-xl bg-surface-subtle p-6">
+        <p className="font-display text-4xl text-campus-ink/35">No photos yet</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-3xl bg-campus-mist">
+      <div className="relative overflow-hidden rounded-xl bg-campus-mist">
         <button
           aria-label={`Enlarge photo ${safeIndex + 1} of ${title}`}
           className="block w-full cursor-zoom-in"
