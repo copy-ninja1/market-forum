@@ -70,6 +70,72 @@ export function authRequiredMessage(path: string): string {
   return match?.message ?? "You need to sign in to use this feature.";
 }
 
+const ROOT_PAGE_PATHS: ReadonlySet<string> = new Set([
+  ROUTES.home,
+  ROUTES.browse,
+  ROUTES.safety,
+  ROUTES.privacy,
+  ROUTES.terms,
+  ROUTES.cookies,
+  ROUTES.acceptableUse,
+  ROUTES.forbidden,
+  ROUTES.dashboard,
+  ROUTES.myListings,
+  ROUTES.profile,
+  ROUTES.createListing,
+]);
+
+/**
+ * Root pages are top-level destinations that keep the hamburger menu.
+ * Dynamic detail pages (listing details, edit listing, public member) are deep.
+ */
+export function isRootPagePath(pathname: string): boolean {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return ROOT_PAGE_PATHS.has(normalized);
+}
+
+/**
+ * Fallback header title for nested pages until the page publishes its own.
+ */
+export function defaultHeaderTitleFor(pathname: string): string {
+  if (/^\/listings\/[^/]+\/edit(?:\/|$)/.test(pathname)) {
+    return "Edit listing";
+  }
+  if (/^\/listings\/[^/]+(?:\/|$)/.test(pathname)) {
+    return "Listing";
+  }
+  if (/^\/members\/[^/]+(?:\/|$)/.test(pathname)) {
+    return "Member profile";
+  }
+  return "";
+}
+
+/**
+ * Parent destination used when a back button has no browser history to pop.
+ * Keeps direct deep-link visits inside the app instead of leaving the site.
+ */
+export function fallbackPathFor(pathname: string): string {
+  if (/^\/listings\/new(?:\/|$)/.test(pathname)) {
+    return ROUTES.myListings;
+  }
+  if (/^\/listings\/[^/]+\/edit(?:\/|$)/.test(pathname)) {
+    return ROUTES.myListings;
+  }
+  if (/^\/listings\/[^/]+(?:\/|$)/.test(pathname)) {
+    return ROUTES.browse;
+  }
+  if (/^\/members\/[^/]+(?:\/|$)/.test(pathname)) {
+    return ROUTES.browse;
+  }
+  if (/^\/profile(?:\/|$)/.test(pathname)) {
+    return ROUTES.dashboard;
+  }
+  if (/^\/my-listings(?:\/|$)/.test(pathname)) {
+    return ROUTES.dashboard;
+  }
+  return ROUTES.home;
+}
+
 export function listingDetailsPath(listingId: string): string {
   return `/listings/${listingId}`;
 }

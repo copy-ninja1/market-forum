@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { usePageHeaderTitle } from "@/components/layout/pageHeaderContext";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Icon } from "@/components/ui/Icon";
@@ -40,6 +41,7 @@ export function PublicMemberPage() {
     error: listingsError,
     reload: reloadListings,
   } = useMemberListings(uid);
+  usePageHeaderTitle(profile?.displayName);
 
   const seo = !uid
     ? memberNotFoundSeo(siteUrl, appName)

@@ -10,7 +10,11 @@ const CURRENT_YEAR = new Date().getFullYear();
 const linkClass =
   "inline-flex min-h-9 items-center gap-2 rounded-sm text-sm text-white/70 transition hover:text-white";
 
-export function AppFooter() {
+type AppFooterProps = {
+  readonly withBottomNav?: boolean;
+};
+
+export function AppFooter({ withBottomNav = true }: AppFooterProps) {
   const { isAuthenticated, isAdmin } = useAuth();
 
   return (
@@ -141,7 +145,13 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-4 text-xs text-white/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-6 lg:pb-4">
+        <div
+          className={`mx-auto flex max-w-7xl flex-col gap-3 px-4 pt-4 text-xs text-white/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-6 ${
+            withBottomNav
+              ? "pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-4"
+              : "pb-4"
+          }`}
+        >
           <p>
             © {CURRENT_YEAR} {APP_NAME}. Listings are created by students.
           </p>

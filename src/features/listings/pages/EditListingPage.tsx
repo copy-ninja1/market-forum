@@ -6,6 +6,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Icon } from "@/components/ui/Icon";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { usePageHeaderTitle } from "@/components/layout/pageHeaderContext";
 import { listingDetailsPath, ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useCategories } from "@/features/categories/hooks/useCategories";
@@ -27,6 +28,7 @@ export function EditListingPage() {
   const { listing, isLoading, error, notFound, reload } = useListing(listingId);
   const { categories, isLoading: isCategoriesLoading } = useCategories();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  usePageHeaderTitle(listing ? `Edit: ${listing.title}` : "Edit listing");
   const seo = editListingPageSeo(siteUrl, appName, listingId ?? "unknown");
 
   if (isLoading) {

@@ -6,6 +6,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { usePageHeaderTitle } from "@/components/layout/pageHeaderContext";
 import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { CONDITION_LABELS } from "@/constants/listing.constants";
@@ -53,6 +54,7 @@ export function ListingDetailsPage() {
   const { appName, siteUrl } = useSiteSeoConfig();
   const { listing, isLoading, error, notFound, reload } = useListing(listingId);
   const [reportOpen, setReportOpen] = useState(false);
+  usePageHeaderTitle(listing?.title);
 
   if (isLoading) {
     return <ListingDetailSkeleton />;
