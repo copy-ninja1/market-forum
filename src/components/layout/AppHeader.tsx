@@ -3,6 +3,7 @@ import { Button } from "@heroui/react";
 import { APP_NAME } from "@/constants/app.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useAuthGate } from "@/features/auth/hooks/useAuthGate";
 import type { AppHeaderProps } from "@/components/layout/layout.interfaces";
 import { AccountMenu } from "@/components/layout/AccountMenu";
 import { BrandMark } from "@/components/layout/BrandMark";
@@ -13,6 +14,7 @@ import { MobileNavigation } from "@/components/layout/MobileNavigation";
 export function AppHeader({ className }: AppHeaderProps) {
   const navigate = useNavigate();
   const { isAuthenticated, isAdmin, isLoading, signOut } = useAuth();
+  const { requireAuth } = useAuthGate();
 
   return (
     <header
@@ -60,14 +62,10 @@ export function AppHeader({ className }: AppHeaderProps) {
               size="md"
               variant="primary"
               onPress={() => {
-                navigate(
-                  isAuthenticated ? ROUTES.createListing : ROUTES.signIn,
-                  {
-                    state: isAuthenticated
-                      ? undefined
-                      : { from: ROUTES.createListing },
-                  },
-                );
+                if (!requireAuth({ from: ROUTES.createListing })) {
+                  return;
+                }
+                navigate(ROUTES.createListing);
               }}
             >
               <Icon className="size-4" name="plus" />

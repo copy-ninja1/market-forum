@@ -1,6 +1,6 @@
 import { Button, Description, FieldError, Input, Label, TextField } from "@heroui/react";
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FormError } from "@/components/feedback/FormError";
 import { Icon } from "@/components/ui/Icon";
 import { InstitutionComboBox } from "@/components/ui/InstitutionComboBox";
@@ -12,8 +12,13 @@ import type { AuthFieldErrors } from "@/features/auth/types/auth.interfaces";
 import { getErrorMessage } from "@/utils/error.utils";
 import { mapZodErrors } from "@/utils/validation.utils";
 
+type SignUpLocationState = {
+  from?: string;
+};
+
 export function SignUpForm() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [displayName, setDisplayName] = useState("");
   const [institution, setInstitution] = useState("");
   const [email, setEmail] = useState("");
@@ -35,7 +40,10 @@ export function SignUpForm() {
     setIsSubmitting(true);
     try {
       await authService.signUp(parsed.data);
-      navigate(ROUTES.browse, { replace: true });
+      const state = location.state as SignUpLocationState | null;
+      const redirectTo =
+        state?.from && state.from !== ROUTES.signUp ? state.from : ROUTES.browse;
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       setFormError(getErrorMessage(error, "Could not create your account."));
     } finally {

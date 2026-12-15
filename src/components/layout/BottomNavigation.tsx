@@ -8,7 +8,6 @@ type BottomTab = {
   readonly to: string;
   readonly icon: IconName;
   readonly isActive: boolean;
-  readonly state?: { readonly from: string };
 };
 
 function isEditListingPath(pathname: string): boolean {
@@ -28,8 +27,8 @@ export function BottomNavigation() {
   const listingsActive = pathname === ROUTES.myListings;
   const accountActive = pathname === ROUTES.profile || pathname === ROUTES.dashboard;
 
-  const sellTarget = isAuthenticated ? ROUTES.createListing : ROUTES.signIn;
-  const listingsTarget = isAuthenticated ? ROUTES.myListings : ROUTES.signIn;
+  const sellTarget = ROUTES.createListing;
+  const listingsTarget = ROUTES.myListings;
   const accountTarget = isAuthenticated ? ROUTES.profile : ROUTES.signIn;
 
   const leftTabs: readonly BottomTab[] = [
@@ -53,14 +52,12 @@ export function BottomNavigation() {
       to: listingsTarget,
       icon: "tag",
       isActive: listingsActive,
-      state: isAuthenticated ? undefined : { from: ROUTES.myListings },
     },
     {
       label: isAuthenticated ? "Account" : "Sign in",
       to: accountTarget,
       icon: "user",
       isActive: accountActive,
-      state: isAuthenticated ? undefined : { from: ROUTES.profile },
     },
   ];
 
@@ -69,7 +66,6 @@ export function BottomNavigation() {
       key={tab.label}
       aria-current={tab.isActive ? "page" : undefined}
       className="group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10.5px] font-semibold leading-none transition active:scale-95"
-      state={tab.state}
       to={tab.to}
     >
       <span
@@ -104,7 +100,6 @@ export function BottomNavigation() {
             aria-current={sellActive ? "page" : undefined}
             aria-label="Post a listing"
             className="group relative flex min-w-0 flex-1 flex-col items-center justify-end gap-0.5 rounded-xl px-1 pb-1.5 text-[10.5px] font-semibold leading-none transition active:scale-95"
-            state={isAuthenticated ? undefined : { from: ROUTES.createListing }}
             to={sellTarget}
           >
             <span

@@ -7,6 +7,7 @@ import { Modal } from "@/components/ui/Modal";
 import { SORT_LABELS } from "@/constants/listing.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useCategories } from "@/features/categories/hooks/useCategories";
+import { useAuthGate } from "@/features/auth/hooks/useAuthGate";
 import { ListingFilters, ListingSortSelect } from "@/features/listings/components/ListingFilters";
 import { ListingGrid } from "@/features/listings/components/ListingGrid";
 import { ListingSearch } from "@/features/listings/components/ListingSearch";
@@ -39,6 +40,7 @@ type ActiveChip = {
 
 export function BrowseListingsPage() {
   const navigate = useNavigate();
+  const { requireAuth } = useAuthGate();
   const [searchParams] = useSearchParams();
   const { appName, siteUrl } = useSiteSeoConfig();
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get("q") ?? "");
@@ -132,7 +134,12 @@ export function BrowseListingsPage() {
           <Button
             className="min-h-10 w-fit"
             variant="primary"
-            onPress={() => navigate(ROUTES.createListing)}
+            onPress={() => {
+              if (!requireAuth({ from: ROUTES.createListing })) {
+                return;
+              }
+              navigate(ROUTES.createListing);
+            }}
           >
             <Icon className="size-4" name="plus" />
             Post a listing

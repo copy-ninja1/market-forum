@@ -9,6 +9,7 @@ import { APP_NAME } from "@/constants/app.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useAuthGate } from "@/features/auth/hooks/useAuthGate";
 import { PRIMARY_NAV_ITEMS } from "@/components/layout/nav.constants";
 
 type MobileNavigationProps = {
@@ -28,6 +29,7 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { isAuthenticated, isAdmin, profile, user, signOut } = useAuth();
+  const { requireAuth } = useAuthGate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const setOpen = (open: boolean) => {
@@ -130,14 +132,10 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
                     variant="primary"
                     onPress={() => {
                       closeMenu();
-                      navigate(
-                        isAuthenticated ? ROUTES.createListing : ROUTES.signIn,
-                        {
-                          state: isAuthenticated
-                            ? undefined
-                            : { from: ROUTES.createListing },
-                        },
-                      );
+                      if (!requireAuth({ from: ROUTES.createListing })) {
+                        return;
+                      }
+                      navigate(ROUTES.createListing);
                     }}
                   >
                     <Icon className="size-4" name="plus" />

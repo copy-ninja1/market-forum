@@ -58,3 +58,13 @@ export interface AuthContextValue {
   readonly refreshUser: () => Promise<void>;
   readonly signOut: () => Promise<void>;
 }
+
+export interface AuthGateRequestOptions {
+  readonly from?: string;
+  readonly message?: string;
+}
+
+export interface AuthGateContextValue {
+  readonly requireAuth: (options?: AuthGateRequestOptions) => boolean;
+  readonly promptSignIn: (options?: AuthGateRequestOptions) => void;
+}
