@@ -1,6 +1,8 @@
 /**
- * Nigerian public universities recognised by the National Universities Commission
- * (NUC), covering both federal and state government-owned institutions.
+ * Nigerian public tertiary institutions owned by the federal or state
+ * governments: universities recognised by the National Universities Commission
+ * (NUC) and polytechnics recognised by the National Board for Technical
+ * Education (NBTE).
  */
 export type InstitutionOwnership = "Federal" | "State";
 
@@ -161,6 +163,105 @@ const STATE_INSTITUTIONS: readonly string[] = [
   "Zamfara State University",
 ];
 
+const FEDERAL_POLYTECHNICS: readonly string[] = [
+  "Akanu Ibiam Federal Polytechnic, Unwana-Afikpo",
+  "Auchi Polytechnic, Auchi",
+  "Federal Polytechnic Ekowe",
+  "Federal Polytechnic of Oil and Gas, Bonny",
+  "Federal Polytechnic, Ado-Ekiti",
+  "Federal Polytechnic, Ayede",
+  "Federal Polytechnic, Bali",
+  "Federal Polytechnic, Bauchi",
+  "Federal Polytechnic, Bida",
+  "Federal Polytechnic, Damaturu",
+  "Federal Polytechnic, Daura",
+  "Federal Polytechnic, Ede",
+  "Federal Polytechnic, Idah",
+  "Federal Polytechnic, Ile-Oluji",
+  "Federal Polytechnic, Ilaro",
+  "Federal Polytechnic, Kabo",
+  "Federal Polytechnic, Kaltungo",
+  "Federal Polytechnic, Kaura-Namoda",
+  "Federal Polytechnic, Monguno",
+  "Federal Polytechnic, Mubi",
+  "Federal Polytechnic, Nasarawa",
+  "Federal Polytechnic, Nekede",
+  "Federal Polytechnic, Ngodo Isuochi",
+  "Federal Polytechnic, Nyak Shendam",
+  "Federal Polytechnic, Offa",
+  "Federal Polytechnic, Ohodo",
+  "Federal Polytechnic, Oko",
+  "Federal Polytechnic, Orogun",
+  "Federal Polytechnic, Ugep",
+  "Federal Polytechnic, Ukana",
+  "Federal Polytechnic, Wannune",
+  "Hussaini Adamu Federal Polytechnic, Kazaure",
+  "Kaduna Polytechnic, Kaduna",
+  "Maritime Academy of Nigeria, Oron",
+  "National Institute of Construction Technology and Management, Uromi",
+  "Nigerian Army College of Environmental Science and Technology, Makurdi",
+  "Nigerian College of Aviation Technology, Zaria",
+  "Petroleum Training Institute, Effurun",
+  "Waziri Umaru Federal Polytechnic, Birnin Kebbi",
+  "Yaba College of Technology, Yaba",
+];
+
+const STATE_POLYTECHNICS: readonly string[] = [
+  "Abdu Gusau Polytechnic, Talata Mafara",
+  "Abraham Adesanya Polytechnic, Ijebu-Igbo",
+  "Abubakar Tatari Ali Polytechnic, Bauchi",
+  "Adamawa State Polytechnic, Yola",
+  "Adeseun Ogundoyin Polytechnic, Eruwa",
+  "Akawe Torkula Polytechnic, Makurdi",
+  "Akwa Ibom State College of Arts and Science, Nung Ukim",
+  "Akwa Ibom State Polytechnic, Ikot Osurua",
+  "Anambra State Polytechnic, Mgbakwu",
+  "Bayelsa State Polytechnic, Aleibiri",
+  "Benue State Polytechnic, Ugbokolo",
+  "Binyaminu Usman Polytechnic, Hadejia",
+  "Captain Elechi Amadi Polytechnic, Port Harcourt (formerly Port-Harcourt Polytechnic)",
+  "College of Agriculture, Science and Technology, Gujba",
+  "College of Agriculture, Science and Technology, Lafia",
+  "Cross River Institute of Technology and Management, Ugep",
+  "D.S. Adegbenro ICT Polytechnic, Itori-Ewekoro",
+  "Delta State Maritime Polytechnic, Burutu",
+  "Delta State Polytechnic, Ogwashi-Uku",
+  "Delta State Polytechnic, Otefe-Oghara",
+  "Edo State Polytechnic, Usen",
+  "Ekiti State Polytechnic, Isan-Ekiti",
+  "Enugu State Polytechnic, Iwollo",
+  "Gateway Polytechnic, Saapade",
+  "Gombe State Polytechnic, Bajoga",
+  "Hassan Usman Katsina Polytechnic, Katsina",
+  "Imo State Polytechnic, Omuma",
+  "Institute of Management and Technology, Enugu",
+  "Isa Mustapha Agwai I Polytechnic, Lafia",
+  "Jigawa State Polytechnic, Dutse",
+  "Kano State Polytechnic, Kano",
+  "Katsina Institute of Technology and Management, Katsina",
+  "Kebbi State Polytechnic, Dakingari",
+  "Kenule Beeson Saro-Wiwa Polytechnic, Bori",
+  "Kogi State Polytechnic, Lokoja",
+  "Kwara State Polytechnic, Ilorin",
+  "Mai-Idris Alooma Polytechnic, Geidam",
+  "Moshood Abiola Polytechnic, Abeokuta",
+  "Niger State Polytechnic, Zungeru",
+  "Nuhu Bamalli Polytechnic, Zaria",
+  "Ogbonnaya Onu Polytechnic, Aba (formerly Abia State Polytechnic)",
+  "Ogun State Institute of Technology, Igbesa",
+  "Osun State College of Technology, Esa-Oke",
+  "Osun State Polytechnic, Iree",
+  "Oyo State College of Agriculture and Technology, Igbo-Ora",
+  "Plateau State Polytechnic, Barkin-Ladi",
+  "Ramat Polytechnic, Maiduguri",
+  "Rufus Giwa Polytechnic, Owo",
+  "Taraba State Polytechnic, Suntai",
+  "The Oke-Ogun Polytechnic, Saki",
+  "The Polytechnic, Ibadan",
+  "The Polytechnic, Iresi",
+  "Umaru Ali Shinkafi Polytechnic, Sokoto",
+];
+
 const toInstitutions = (
   names: readonly string[],
   ownership: InstitutionOwnership,
@@ -170,6 +271,8 @@ const toInstitutions = (
 export const NIGERIAN_INSTITUTIONS: readonly NigerianInstitution[] = [
   ...toInstitutions(FEDERAL_INSTITUTIONS, "Federal"),
   ...toInstitutions(STATE_INSTITUTIONS, "State"),
+  ...toInstitutions(FEDERAL_POLYTECHNICS, "Federal"),
+  ...toInstitutions(STATE_POLYTECHNICS, "State"),
 ].sort((left, right) => left.name.localeCompare(right.name));
 
 const INSTITUTION_NAMES = new Set(NIGERIAN_INSTITUTIONS.map((institution) => institution.name));

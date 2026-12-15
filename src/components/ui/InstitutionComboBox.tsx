@@ -26,7 +26,7 @@ export function InstitutionComboBox({
   isDisabled = false,
   isRequired = false,
   label = "Institution",
-  description = "Search for your university or institution in Nigeria.",
+  description = "Search for your university, polytechnic, or college in Nigeria.",
   placeholder = "Search institutions in Nigeria",
 }: InstitutionComboBoxProps) {
   return (

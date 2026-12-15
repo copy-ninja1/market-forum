@@ -23,8 +23,8 @@ function ControlledComboBox({ onChange }: { readonly onChange: (value: string) =
 }
 
 describe("Nigerian institutions", () => {
-  it("lists federal and state universities without duplicates", () => {
-    expect(NIGERIAN_INSTITUTIONS.length).toBe(146);
+  it("lists federal and state universities and polytechnics without duplicates", () => {
+    expect(NIGERIAN_INSTITUTIONS.length).toBe(239);
     expect(new Set(NIGERIAN_INSTITUTIONS.map((item) => item.name)).size).toBe(
       NIGERIAN_INSTITUTIONS.length,
     );
@@ -32,6 +32,8 @@ describe("Nigerian institutions", () => {
     expect(NIGERIAN_INSTITUTIONS.some((item) => item.ownership === "State")).toBe(true);
     expect(isNigerianInstitution("University of Lagos")).toBe(true);
     expect(isNigerianInstitution("Lagos State University, Ojo")).toBe(true);
+    expect(isNigerianInstitution("Yaba College of Technology, Yaba")).toBe(true);
+    expect(isNigerianInstitution("Kaduna Polytechnic, Kaduna")).toBe(true);
     expect(isNigerianInstitution("Unknown Campus")).toBe(false);
   });
 
