@@ -117,7 +117,7 @@ export function SignUpForm() {
         ) : null}
       </TextField>
 
-      <Button className="w-full" type="submit" isDisabled={isSubmitting}>
+      <Button className="min-h-11 w-full" type="submit" isDisabled={isSubmitting}>
         {isSubmitting ? "Creating account…" : "Create account"}
       </Button>
 

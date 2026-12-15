@@ -78,7 +78,7 @@ export function PasswordResetForm() {
         ) : null}
       </TextField>
 
-      <Button className="w-full" type="submit" isDisabled={isSubmitting}>
+      <Button className="min-h-11 w-full" type="submit" isDisabled={isSubmitting}>
         {isSubmitting ? "Sending…" : "Send reset link"}
       </Button>
 

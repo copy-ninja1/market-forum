@@ -88,6 +88,7 @@ export function AppHeader({ className }: AppHeaderProps) {
                   Sign in
                 </NavLink>
                 <Button
+                  className="min-h-11"
                   size="md"
                   variant="secondary"
                   onPress={() => {
@@ -101,7 +102,7 @@ export function AppHeader({ className }: AppHeaderProps) {
             <Button
               size="md"
               variant="primary"
-              className={overlay ? "bg-white text-campus-ink" : undefined}
+              className={overlay ? "min-h-11 bg-white text-campus-ink" : "min-h-11"}
               onPress={() => {
                 navigate(
                   isAuthenticated ? ROUTES.createListing : ROUTES.signIn,

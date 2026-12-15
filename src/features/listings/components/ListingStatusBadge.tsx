@@ -1,28 +1,19 @@
-import { Chip } from "@heroui/react";
 import { STATUS_LABELS } from "@/constants/listing.constants";
 import type { ListingStatusBadgeProps } from "@/features/listings/types/listing.interfaces";
 
-function statusColor(status: ListingStatusBadgeProps["status"]) {
-  switch (status) {
-    case "active":
-      return "success" as const;
-    case "sold":
-      return "warning" as const;
-    case "unavailable":
-      return "default" as const;
-    case "hidden":
-      return "danger" as const;
-    default: {
-      const exhaustive: never = status;
-      return exhaustive;
-    }
-  }
-}
+const STATUS_STYLES: Record<ListingStatusBadgeProps["status"], string> = {
+  active: "bg-campus-leaf/10 text-campus-leaf",
+  sold: "bg-campus-copper/15 text-campus-copper-deep",
+  unavailable: "bg-campus-ink/10 text-campus-ink",
+  hidden: "bg-danger/10 text-danger",
+};
 
 export function ListingStatusBadge({ status, className }: ListingStatusBadgeProps) {
   return (
-    <Chip className={className} color={statusColor(status)} size="sm" variant="soft">
-      <Chip.Label>{STATUS_LABELS[status]}</Chip.Label>
-    </Chip>
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLES[status]} ${className ?? ""}`.trim()}
+    >
+      {STATUS_LABELS[status]}
+    </span>
   );
 }

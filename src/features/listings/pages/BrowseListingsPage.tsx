@@ -104,7 +104,7 @@ export function BrowseListingsPage() {
             and open a listing for price, condition, and seller contact.
           </p>
         </div>
-        <Button variant="primary" onPress={() => navigate(ROUTES.createListing)}>
+        <Button className="min-h-11" variant="primary" onPress={() => navigate(ROUTES.createListing)}>
           Post a listing
         </Button>
       </header>
@@ -126,7 +126,7 @@ export function BrowseListingsPage() {
               <Button
                 aria-controls="browse-filters"
                 aria-expanded={filtersOpen}
-                className="lg:hidden"
+                className="min-h-11 lg:hidden"
                 variant="secondary"
                 onPress={() => setFiltersOpen((open) => !open)}
               >
@@ -185,7 +185,7 @@ export function BrowseListingsPage() {
             />
             <Button
               fullWidth
-              className="mt-4 lg:hidden"
+              className="mt-4 min-h-11 lg:hidden"
               variant="primary"
               onPress={() => setFiltersOpen(false)}
             >

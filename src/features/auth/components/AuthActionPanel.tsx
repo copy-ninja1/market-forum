@@ -330,7 +330,7 @@ export function AuthActionPanel() {
           ) : null}
         </TextField>
 
-        <Button className="w-full" type="submit" isDisabled={isSubmitting}>
+        <Button className="min-h-11 w-full" type="submit" isDisabled={isSubmitting}>
           {isSubmitting ? "Saving…" : "Save new password"}
         </Button>
       </form>

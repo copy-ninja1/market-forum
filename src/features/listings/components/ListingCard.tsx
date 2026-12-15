@@ -35,15 +35,15 @@ export function ListingCard({ listing }: ListingCardProps) {
           <div className="absolute left-3 top-3">
             <ListingStatusBadge status={listing.status} />
           </div>
-          <p className="absolute bottom-3 left-3 rounded-full bg-campus-paper/95 px-3 py-1 text-sm font-semibold text-campus-ink">
+          <p className="absolute bottom-2 left-2 rounded-full bg-campus-paper/95 px-2.5 py-1 text-xs font-semibold text-campus-ink sm:bottom-3 sm:left-3 sm:px-3 sm:text-sm">
             {formatMoney(listing.price, listing.currencyCode)}
           </p>
         </div>
-        <div className="flex flex-1 flex-col gap-2 px-4 py-4">
-          <h2 className="font-display line-clamp-2 text-xl leading-snug tracking-tight text-campus-ink">
+        <div className="flex flex-1 flex-col gap-2 px-3 py-3 sm:px-4 sm:py-4">
+          <h2 className="font-display line-clamp-2 text-base leading-snug tracking-tight text-campus-ink sm:text-xl">
             {listing.title}
           </h2>
-          <p className="mt-auto truncate text-sm text-campus-ink/70">
+          <p className="mt-auto truncate text-xs text-campus-ink/70 sm:text-sm">
             {listing.categoryName} · {listing.locationLabel}
           </p>
         </div>

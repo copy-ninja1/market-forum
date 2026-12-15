@@ -422,7 +422,7 @@ export function ListingForm({
         </Select>
       ) : null}
 
-      <Button className="w-full md:w-auto" isDisabled={submitDisabled} type="submit">
+      <Button className="min-h-11 w-full md:w-auto" isDisabled={submitDisabled} type="submit">
         {submitDisabled ? busyLabel : resolvedSubmitLabel}
       </Button>
     </form>
