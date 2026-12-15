@@ -1,18 +1,182 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function userDoc(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasActiveAccount(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && exists(userDoc(uid))
+        && get(userDoc(uid)).data.accountStatus == 'active';
+    }
+
+    function isValidContactType(value) {
+      return value in ['email', 'phone', 'other'];
+    }
+
+    function isValidListingStatus(value) {
+      return value in ['active', 'sold', 'unavailable', 'hidden'];
+    }
+
+    function isPublicListingStatus(value) {
+      return value in ['active', 'sold', 'unavailable'];
+    }
+
+    match /users/{uid} {
+      // Profiles are public marketplace data (see getPublicProfile).
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.accountStatus == 'active'
+        && request.resource.data.displayName is string
+        && request.resource.data.institution is string
+        && isValidContactType(request.resource.data.preferredContactType)
+        && request.resource.data.preferredContactValue is string
+        && (request.resource.data.email == null || request.resource.data.email is string)
+        && (request.resource.data.avatarUrl == null || request.resource.data.avatarUrl is string)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if (isSignedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'displayName',
+            'institution',
+            'preferredContactType',
+            'preferredContactValue',
+            'avatarUrl',
+            'email',
+            'updatedAt',
+          ])
+          && request.resource.data.displayName is string
+          && request.resource.data.institution is string
+          && isValidContactType(request.resource.data.preferredContactType)
+          && request.resource.data.preferredContactValue is string
+        )
+        || (isAdmin()
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'accountStatus',
+            'updatedAt',
+          ])
+          && request.resource.data.accountStatus in ['active', 'restricted', 'disabled']
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /listings/{listingId} {
+      allow read: if isPublicListingStatus(resource.data.status)
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid)
+        || isAdmin();
+
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && hasActiveAccount(request.auth.uid)
+        && request.resource.data.ownerDisplayName is string
+        && request.resource.data.title is string
+        && request.resource.data.description is string
+        && request.resource.data.categoryId is string
+        && request.resource.data.categoryName is string
+        && request.resource.data.price is number
+        && request.resource.data.currencyCode is string
+        && request.resource.data.condition in ['new', 'like-new', 'good', 'fair']
+        && request.resource.data.locationLabel is string
+        && request.resource.data.images is list
+        && isValidContactType(request.resource.data.contactType)
+        && request.resource.data.contactValue is string
+        && request.resource.data.status == 'active'
+        && request.resource.data.searchKeywords is list
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if (isSignedIn()
+          && resource.data.ownerUid == request.auth.uid
+          && hasActiveAccount(request.auth.uid)
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title',
+            'description',
+            'categoryId',
+            'categoryName',
+            'price',
+            'currencyCode',
+            'condition',
+            'locationLabel',
+            'contactType',
+            'contactValue',
+            'status',
+            'images',
+            'searchKeywords',
+            'updatedAt',
+          ])
+          && isValidListingStatus(request.resource.data.status)
+        )
+        || (isAdmin()
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status',
+            'updatedAt',
+          ])
+          && isValidListingStatus(request.resource.data.status)
+        );
+
+      allow delete: if isAdmin()
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow read: if isAdmin();
+
+      allow create: if isSignedIn()
+        && request.resource.data.listingId is string
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reasonCode in ['misleading', 'prohibited', 'spam', 'safety', 'other']
+        && request.resource.data.details is string
+        && request.resource.data.status == 'open'
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedByUid == null
+        && request.resource.data.moderationAction == 'none'
+        && request.resource.data.moderationReason == null
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'reviewedByUid',
+          'reviewedAt',
+          'moderationAction',
+          'moderationReason',
+        ])
+        && request.resource.data.status in ['open', 'reviewing', 'resolved', 'dismissed']
+        && request.resource.data.moderationAction in ['dismiss', 'hide', 'remove', 'none'];
+
+      allow delete: if false;
+    }
+
+    // Deny any path not covered by the rules above.
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 11, 26);
+      allow read, write: if false;
     }
   }
 }
