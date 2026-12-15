@@ -103,7 +103,15 @@ export const sitemap = onRequest(
       const origin = requestOrigin(req);
       const siteUrl = getSiteUrl(origin);
       const listings = await listActiveListingSitemapEntries();
-      const staticPaths = ["/", "/browse", "/safety"] as const;
+      const staticPaths = [
+        "/",
+        "/browse",
+        "/safety",
+        "/privacy",
+        "/terms",
+        "/cookies",
+        "/acceptable-use",
+      ] as const;
       const lastmod = new Date().toISOString();
       const memberUpdatedAt = new Map<string, string>();
 

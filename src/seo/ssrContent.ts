@@ -1,3 +1,4 @@
+import type { PolicyDocumentContent } from "@/features/legal/types/legal.types";
 import { escapeHtml, truncatePlainText } from "@/seo/escapeHtml";
 import type { PublicListingSeoSource, PublicMemberSeoSource } from "@/seo/seo.types";
 
@@ -78,6 +79,47 @@ export function buildSafetySsrHtml(appName: string): string {
     <li>Never send advance payments or share login codes.</li>
   </ul>
   <p><a href="/browse">Browse campus listings</a></p>
+</article>`.trim();
+}
+
+function stripInlineLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+export function buildPolicySsrHtml(policy: PolicyDocumentContent): string {
+  const sectionsHtml = policy.sections
+    .map((section) => {
+      const blocksHtml = section.blocks
+        .map((block) => {
+          if (block.type === "paragraph") {
+            return `<p>${escapeHtml(stripInlineLinks(block.text))}</p>`;
+          }
+          if (block.type === "list") {
+            const tag = block.ordered ? "ol" : "ul";
+            const items = block.items
+              .map((item) => `<li>${escapeHtml(stripInlineLinks(item))}</li>`)
+              .join("");
+            return `<${tag}>${items}</${tag}>`;
+          }
+          return `<p><strong>${escapeHtml(block.title)}:</strong> ${escapeHtml(
+            stripInlineLinks(block.text),
+          )}</p>`;
+        })
+        .join("\n");
+
+      return `<section>
+  <h2>${escapeHtml(section.title)}</h2>
+  ${blocksHtml}
+</section>`;
+    })
+    .join("\n");
+
+  return `
+<article class="seo-ssr">
+  <h1>${escapeHtml(policy.title)}</h1>
+  <p>${escapeHtml(policy.summary)}</p>
+  <p>Effective ${escapeHtml(policy.effectiveDate)} · Last updated ${escapeHtml(policy.lastUpdated)} · Version ${escapeHtml(policy.version)}</p>
+  ${sectionsHtml}
 </article>`.trim();
 }
 

@@ -15,6 +15,7 @@ export type IconName =
   | "clock"
   | "externalLink"
   | "eye"
+  | "fileText"
   | "filter"
   | "flag"
   | "folder"
@@ -118,6 +119,13 @@ const ICON_CONTENT: Record<IconName, ReactNode> = {
     <>
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
       <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  fileText: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+      <path d="M8 13h8M8 17h8M8 9h2" />
     </>
   ),
   filter: <path d="M22 3H2l8 9.46V19l4 2v-8.54Z" />,

@@ -5,6 +5,7 @@ import type { IconName } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { POLICY_DOCUMENTS } from "@/features/legal/legal.constants";
 import { DocumentHead, safetyPageSeo, useSiteSeoConfig } from "@/seo";
 
 const TRUST_PILLARS: readonly {
@@ -282,6 +283,29 @@ export function SafetyPage() {
                 <li key={tip} className="flex gap-2 text-xs leading-relaxed text-campus-ink/65">
                   <Icon className="mt-0.5 size-3.5 shrink-0 text-brand-600" name="check" />
                   {tip}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="panel p-5">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-campus-ink">
+              <Icon className="size-4 text-brand-600" name="fileText" />
+              Policies
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-campus-ink/60">
+              The rules and commitments that apply when you use the marketplace.
+            </p>
+            <ul className="mt-3 space-y-1">
+              {POLICY_DOCUMENTS.map((policy) => (
+                <li key={policy.route}>
+                  <Link
+                    className="flex min-h-9 items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs font-medium text-campus-ink/75 transition hover:bg-surface-subtle hover:text-campus-ink"
+                    to={policy.route}
+                  >
+                    {policy.title}
+                    <Icon className="size-3.5 text-campus-ink/35" name="chevronRight" />
+                  </Link>
                 </li>
               ))}
             </ul>

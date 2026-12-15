@@ -1,3 +1,4 @@
+import type { PolicyDocumentContent } from "@/features/legal/types/legal.types";
 import {
   buildBreadcrumbJsonLd,
   buildListingProductJsonLd,
@@ -11,6 +12,7 @@ import {
   buildHomeSsrHtml,
   buildListingSsrHtml,
   buildMemberSsrHtml,
+  buildPolicySsrHtml,
   buildPrivateSsrHtml,
   buildSafetySsrHtml,
 } from "@/seo/ssrContent";
@@ -79,6 +81,29 @@ export function safetyPageSeo(siteUrl: string, appName: string): ResolvedPageSeo
         ]),
       ],
       ssrHtml: buildSafetySsrHtml(appName),
+    },
+    siteUrl,
+    appName,
+  );
+}
+
+export function policyPageSeo(
+  siteUrl: string,
+  appName: string,
+  policy: PolicyDocumentContent,
+): ResolvedPageSeo {
+  return resolvePageSeo(
+    {
+      title: policy.title,
+      description: policy.summary,
+      path: policy.route,
+      jsonLd: [
+        buildBreadcrumbJsonLd(siteUrl, [
+          { name: "Home", path: "/" },
+          { name: policy.title, path: policy.route },
+        ]),
+      ],
+      ssrHtml: buildPolicySsrHtml(policy),
     },
     siteUrl,
     appName,

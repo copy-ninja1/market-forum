@@ -101,9 +101,22 @@ export function AuthLayout() {
             <div className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8">
               <Outlet />
             </div>
-            <p className="mt-5 text-center text-xs leading-relaxed text-campus-ink/45">
-              By continuing you agree to use the marketplace responsibly and meet in public
-              campus spaces.
+            <p className="mt-5 text-center text-xs leading-relaxed text-campus-ink/50">
+              By continuing you agree to our{" "}
+              <Link
+                className="font-medium text-campus-ink/70 underline-offset-2 transition hover:text-campus-ink hover:underline"
+                to={ROUTES.terms}
+              >
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link
+                className="font-medium text-campus-ink/70 underline-offset-2 transition hover:text-campus-ink hover:underline"
+                to={ROUTES.privacy}
+              >
+                Privacy Policy
+              </Link>
+              . Meet in public campus spaces.
             </p>
           </div>
         </div>

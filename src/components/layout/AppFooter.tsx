@@ -15,8 +15,8 @@ export function AppFooter() {
 
   return (
     <footer className="mt-auto bg-campus-ink text-campus-paper">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr] md:px-6 md:py-14">
-        <div className="max-w-sm">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 md:px-6 md:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+        <div className="max-w-sm md:col-span-2 lg:col-span-1">
           <Link to={ROUTES.home} className="flex w-fit items-center gap-2.5 rounded-md">
             <BrandMark className="bg-white text-campus-ink" />
             <span className="font-display text-lg text-white">{APP_NAME}</span>
@@ -102,6 +102,32 @@ export function AppFooter() {
           </ul>
         </nav>
 
+        <nav aria-label="Legal" className="space-y-2">
+          <p className="meta-label-light">Legal &amp; policies</p>
+          <ul className="space-y-1">
+            <li>
+              <Link className={linkClass} to={ROUTES.privacy}>
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to={ROUTES.terms}>
+                Terms of service
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to={ROUTES.cookies}>
+                Cookie policy
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to={ROUTES.acceptableUse}>
+                Acceptable use
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
         <div className="space-y-2.5 text-sm text-white/65">
           <p className="meta-label-light">Before you meet</p>
           <p className="leading-relaxed">
@@ -115,10 +141,27 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between md:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-xs text-white/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-6">
           <p>
             © {CURRENT_YEAR} {APP_NAME}. Listings are created by students.
           </p>
+          <nav aria-label="Legal policies" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link className="inline-flex min-h-8 items-center transition hover:text-white" to={ROUTES.privacy}>
+              Privacy
+            </Link>
+            <Link className="inline-flex min-h-8 items-center transition hover:text-white" to={ROUTES.terms}>
+              Terms
+            </Link>
+            <Link className="inline-flex min-h-8 items-center transition hover:text-white" to={ROUTES.cookies}>
+              Cookies
+            </Link>
+            <Link
+              className="inline-flex min-h-8 items-center transition hover:text-white"
+              to={ROUTES.acceptableUse}
+            >
+              Acceptable use
+            </Link>
+          </nav>
           <p className="inline-flex items-center gap-2">
             <Icon className="size-3.5" name="shield" />
             Built for campus communities

@@ -12,6 +12,7 @@ import {
   myListingsPageSeo,
   notFoundPageSeo,
   passwordResetPageSeo,
+  policyPageSeo,
   safetyPageSeo,
   authActionPageSeo,
   profilePageSeo,
@@ -19,6 +20,7 @@ import {
   signUpPageSeo,
   adminPageSeo,
 } from "@/seo/pageSeo";
+import { policyByRoute } from "@/features/legal/legal.constants";
 import type { ResolvedPageSeo } from "@/seo/seo.types";
 import { fetchPublicListing } from "./lib/fetchPublicListing";
 import { fetchPublicMember } from "./lib/fetchPublicMember";
@@ -45,6 +47,11 @@ export async function resolveSeoForPath(
 
   if (path === "/safety") {
     return { seo: safetyPageSeo(siteUrl, appName), status: 200 };
+  }
+
+  const policy = policyByRoute(path);
+  if (policy) {
+    return { seo: policyPageSeo(siteUrl, appName, policy), status: 200 };
   }
 
   if (path === "/auth/sign-in") {

@@ -19,6 +19,13 @@ import {
   ListingDetailsPage,
   MyListingsPage,
 } from "@/features/listings";
+import {
+  ACCEPTABLE_USE_POLICY,
+  COOKIE_POLICY,
+  PRIVACY_POLICY,
+  TERMS_OF_SERVICE,
+} from "@/features/legal/legal.constants";
+import { PolicyPage } from "@/features/legal/pages/PolicyPage";
 import { ProfilePage } from "@/features/profiles/pages/ProfilePage";
 import { PublicMemberPage } from "@/features/profiles/pages/PublicMemberPage";
 import { AdminOverviewPage } from "@/pages/AdminOverviewPage";
@@ -36,6 +43,10 @@ export const appRouter = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "browse", element: <BrowseListingsPage /> },
       { path: "safety", element: <SafetyPage /> },
+      { path: "privacy", element: <PolicyPage policy={PRIVACY_POLICY} /> },
+      { path: "terms", element: <PolicyPage policy={TERMS_OF_SERVICE} /> },
+      { path: "cookies", element: <PolicyPage policy={COOKIE_POLICY} /> },
+      { path: "acceptable-use", element: <PolicyPage policy={ACCEPTABLE_USE_POLICY} /> },
       { path: "forbidden", element: <ForbiddenPage /> },
       {
         element: <ProtectedRoute />,

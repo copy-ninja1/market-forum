@@ -113,6 +113,31 @@ export function SignUpForm() {
         {fieldErrors.password ? <FieldError>{fieldErrors.password}</FieldError> : null}
       </TextField>
 
+      <p className="text-xs leading-relaxed text-campus-ink/55">
+        By creating an account, you agree to our{" "}
+        <Link
+          className="font-medium text-brand-700 underline-offset-2 hover:text-brand-800 hover:underline"
+          to={ROUTES.terms}
+        >
+          Terms of Service
+        </Link>
+        ,{" "}
+        <Link
+          className="font-medium text-brand-700 underline-offset-2 hover:text-brand-800 hover:underline"
+          to={ROUTES.privacy}
+        >
+          Privacy Policy
+        </Link>
+        , and{" "}
+        <Link
+          className="font-medium text-brand-700 underline-offset-2 hover:text-brand-800 hover:underline"
+          to={ROUTES.acceptableUse}
+        >
+          Acceptable Use Policy
+        </Link>
+        .
+      </p>
+
       <Button
         className="min-h-11 w-full"
         isDisabled={isSubmitting}

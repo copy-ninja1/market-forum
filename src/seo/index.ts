@@ -5,6 +5,7 @@ export {
   homePageSeo,
   browsePageSeo,
   safetyPageSeo,
+  policyPageSeo,
   dashboardPageSeo,
   listingPageSeo,
   listingNotFoundSeo,
