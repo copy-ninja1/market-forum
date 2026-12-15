@@ -12,7 +12,7 @@ export function ListingSearch({
       <SearchField.Group>
         <SearchField.SearchIcon />
         <SearchField.Input placeholder={placeholder} />
-        <SearchField.ClearButton />
+        {value ? <SearchField.ClearButton /> : null}
       </SearchField.Group>
     </SearchField>
   );
