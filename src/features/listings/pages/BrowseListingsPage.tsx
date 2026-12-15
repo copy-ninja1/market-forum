@@ -157,7 +157,7 @@ export function BrowseListingsPage() {
               <Button
                 aria-expanded={filtersOpen}
                 aria-haspopup="dialog"
-                className="min-h-10 shrink-0 whitespace-nowrap lg:hidden"
+                className="min-h-11 shrink-0 whitespace-nowrap lg:hidden"
                 variant="secondary"
                 onPress={() => setFiltersOpen(true)}
               >
@@ -174,7 +174,7 @@ export function BrowseListingsPage() {
               {activeChips.map((chip) => (
                 <button
                   key={chip.key}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 text-xs font-medium text-campus-ink transition hover:border-line-strong active:scale-[0.97]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 text-xs font-medium text-campus-ink transition hover:border-line-strong active:scale-[0.97]"
                   type="button"
                   onClick={chip.onRemove}
                 >
