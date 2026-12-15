@@ -7,7 +7,6 @@ import {
   updateProfile,
   type User,
 } from "firebase/auth";
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import {
   passwordResetSchema,
   signInSchema,
@@ -20,8 +19,8 @@ import type {
   SignInInput,
   SignUpInput,
 } from "@/features/auth/types/auth.interfaces";
+import { profileService } from "@/features/profiles/services/profileService";
 import { getFirebaseAuth } from "@/lib/firebase/firebaseAuth";
-import { COLLECTIONS, getFirebaseFirestore } from "@/lib/firebase/firebaseFirestore";
 
 export async function mapUser(firebaseUser: User): Promise<AuthUser> {
   const tokenResult = await firebaseUser.getIdTokenResult();
@@ -37,30 +36,22 @@ export async function mapUser(firebaseUser: User): Promise<AuthUser> {
   };
 }
 
-async function createUserDocument(user: User, displayName: string, institution: string): Promise<void> {
-  const userRef = doc(getFirebaseFirestore(), COLLECTIONS.users, user.uid);
-  await setDoc(userRef, {
-    uid: user.uid,
-    displayName,
-    email: user.email,
-    institution,
-    avatarUrl: null,
-    preferredContactType: "email",
-    preferredContactValue: user.email ?? "",
-    accountStatus: "active",
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
-}
-
 export async function signUp(input: SignUpInput): Promise<AuthUser> {
   const parsed = signUpSchema.parse(input);
   const auth = getFirebaseAuth();
 
   const credential = await createUserWithEmailAndPassword(auth, parsed.email, parsed.password);
+  // Register the profile creation synchronously so the auth state listener's
+  // `ensureProfileExists` reuses this promise instead of issuing a second,
+  // conflicting write.
+  const profilePromise = profileService.createSignupProfile(
+    { uid: credential.user.uid, email: credential.user.email },
+    parsed.displayName,
+    parsed.institution,
+  );
   await updateProfile(credential.user, { displayName: parsed.displayName });
+  await profilePromise;
   await sendEmailVerification(credential.user, getEmailActionCodeSettings());
-  await createUserDocument(credential.user, parsed.displayName, parsed.institution);
 
   return mapUser(credential.user);
 }

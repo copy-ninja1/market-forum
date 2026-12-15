@@ -118,44 +118,119 @@ export async function updateProfile(uid: string, input: unknown): Promise<UserPr
   return mapProfileFromFirestore(uid, updated.data());
 }
 
-export async function ensureProfileExists(user: AuthUser): Promise<UserProfile> {
-  const existing = await getProfile(user.uid);
-  if (existing) {
-    return existing;
-  }
+type InitialProfilePayload = Omit<UserProfileFirestoreRecord, "createdAt" | "updatedAt"> & {
+  createdAt: ReturnType<typeof serverTimestamp>;
+  updatedAt: ReturnType<typeof serverTimestamp>;
+};
 
-  const displayName =
-    user.displayName?.trim() ||
-    user.email?.split("@")[0]?.trim() ||
-    "Student";
-
-  const payload: Omit<UserProfileFirestoreRecord, "createdAt" | "updatedAt"> & {
-    createdAt: ReturnType<typeof serverTimestamp>;
-    updatedAt: ReturnType<typeof serverTimestamp>;
-  } = {
-    uid: user.uid,
-    displayName,
-    email: user.email,
-    institution: "",
+function buildInitialProfilePayload(input: {
+  readonly uid: string;
+  readonly email: string | null;
+  readonly displayName: string;
+  readonly institution: string;
+}): InitialProfilePayload {
+  return {
+    uid: input.uid,
+    displayName: input.displayName,
+    email: input.email,
+    institution: input.institution,
     avatarUrl: null,
     preferredContactType: "email",
-    preferredContactValue: user.email ?? "",
+    preferredContactValue: input.email ?? "",
     accountStatus: "active",
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };
+}
 
-  await setDoc(userDocRef(user.uid), payload);
-  const created = await getProfile(user.uid);
-  if (!created) {
-    throw new Error("Failed to load profile after ensureProfileExists.");
+// Auth state listeners call `ensureProfileExists` while sign-up is still
+// creating the profile document. Deduplicate concurrent creations for the same
+// uid so only one `setDoc` is sent; a second full overwrite would be treated as
+// an update and rejected by the Firestore rules.
+const profileCreationInFlight = new Map<string, Promise<UserProfile>>();
+
+function runProfileCreationOnce(
+  uid: string,
+  create: () => Promise<UserProfile>,
+): Promise<UserProfile> {
+  const inFlight = profileCreationInFlight.get(uid);
+  if (inFlight) {
+    return inFlight;
   }
-  return created;
+
+  const promise = create().finally(() => {
+    profileCreationInFlight.delete(uid);
+  });
+  profileCreationInFlight.set(uid, promise);
+  return promise;
+}
+
+export function createSignupProfile(
+  user: Pick<AuthUser, "uid" | "email">,
+  displayName: string,
+  institution: string,
+): Promise<UserProfile> {
+  return runProfileCreationOnce(user.uid, async () => {
+    const existing = await getProfile(user.uid);
+    if (existing) {
+      return existing;
+    }
+
+    await setDoc(
+      userDocRef(user.uid),
+      buildInitialProfilePayload({
+        uid: user.uid,
+        email: user.email,
+        displayName,
+        institution,
+      }),
+    );
+    const created = await getProfile(user.uid);
+    if (!created) {
+      throw new Error("Failed to load profile after createSignupProfile.");
+    }
+    return created;
+  });
+}
+
+export function ensureProfileExists(user: AuthUser): Promise<UserProfile> {
+  const inFlight = profileCreationInFlight.get(user.uid);
+  if (inFlight) {
+    return inFlight;
+  }
+
+  return runProfileCreationOnce(user.uid, async () => {
+    const existing = await getProfile(user.uid);
+    if (existing) {
+      return existing;
+    }
+
+    const displayName =
+      user.displayName?.trim() ||
+      user.email?.split("@")[0]?.trim() ||
+      "Student";
+
+    await setDoc(
+      userDocRef(user.uid),
+      buildInitialProfilePayload({
+        uid: user.uid,
+        email: user.email,
+        displayName,
+        institution: "",
+      }),
+    );
+    const created = await getProfile(user.uid);
+    if (!created) {
+      throw new Error("Failed to load profile after ensureProfileExists.");
+    }
+    return created;
+  });
 }
 
 export const profileService = {
   getProfile,
   getPublicProfile,
   updateProfile,
+  createSignupProfile,
   ensureProfileExists,
 };
