@@ -152,7 +152,7 @@ export function SellerDashboardPage() {
         title={`Welcome back, ${firstName}`}
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           hint="Across your seller account"
           icon="clipboardList"
@@ -261,10 +261,11 @@ export function SellerDashboardPage() {
                   return (
                     <li
                       key={listing.id}
-                      className="flex flex-wrap items-center gap-4 px-5 py-3.5 transition hover:bg-surface-subtle/60"
+                      className="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-surface-subtle/60 sm:flex-row sm:items-center sm:gap-4 sm:px-5"
                     >
+                      <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
                       <Link
-                        className="size-12 shrink-0 overflow-hidden rounded-lg bg-campus-mist"
+                        className="size-14 shrink-0 overflow-hidden rounded-lg bg-campus-mist sm:size-12"
                         to={listingDetailsPath(listing.id)}
                       >
                         {cover ? (
@@ -300,16 +301,19 @@ export function SellerDashboardPage() {
                           <span>{formatRelativeDate(listing.createdAt)}</span>
                         </p>
                       </div>
-                      <ListingStatusBadge status={listing.status} />
-                      <Button
-                        className="min-h-9"
-                        size="sm"
-                        variant="secondary"
-                        onPress={() => navigate(editListingPath(listing.id))}
-                      >
-                        <Icon className="size-3.5" name="pencil" />
-                        Edit
-                      </Button>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 sm:shrink-0">
+                        <ListingStatusBadge status={listing.status} />
+                        <Button
+                          className="min-h-10 sm:min-h-9"
+                          size="sm"
+                          variant="secondary"
+                          onPress={() => navigate(editListingPath(listing.id))}
+                        >
+                          <Icon className="size-3.5" name="pencil" />
+                          Edit
+                        </Button>
+                      </div>
                     </li>
                   );
                 })}

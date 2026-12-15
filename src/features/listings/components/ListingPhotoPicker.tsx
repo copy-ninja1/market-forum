@@ -80,7 +80,7 @@ export function ListingPhotoPicker({
             />
             <Button
               aria-label={`Remove ${image.altText}`}
-              className="absolute right-2 top-2 size-9 min-w-9 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
+              className="absolute right-2 top-2 size-10 min-w-10 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
               size="sm"
               variant="secondary"
               onPress={() => onRemoveRetained(image.storagePath)}
@@ -103,7 +103,7 @@ export function ListingPhotoPicker({
             </figcaption>
             <Button
               aria-label="Remove new photo"
-              className="absolute right-2 top-2 size-9 min-w-9 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
+              className="absolute right-2 top-2 size-10 min-w-10 rounded-full bg-white/95 px-0 text-campus-ink shadow-sm"
               size="sm"
               variant="secondary"
               onPress={() => onRemovePreview(preview.id)}

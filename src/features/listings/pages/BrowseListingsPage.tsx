@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Icon } from "@/components/ui/Icon";
+import { Modal } from "@/components/ui/Modal";
 import { SORT_LABELS } from "@/constants/listing.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useCategories } from "@/features/categories/hooks/useCategories";
@@ -127,14 +128,16 @@ export function BrowseListingsPage() {
             listing for price, condition, and seller contact.
           </p>
         </div>
-        <Button
-          className="min-h-10 w-fit"
-          variant="primary"
-          onPress={() => navigate(ROUTES.createListing)}
-        >
-          <Icon className="size-4" name="plus" />
-          Post a listing
-        </Button>
+        <div className="hidden sm:block">
+          <Button
+            className="min-h-10 w-fit"
+            variant="primary"
+            onPress={() => navigate(ROUTES.createListing)}
+          >
+            <Icon className="size-4" name="plus" />
+            Post a listing
+          </Button>
+        </div>
       </header>
 
       <div className="space-y-4">
@@ -147,16 +150,16 @@ export function BrowseListingsPage() {
                 onChange={setSearchTerm}
               />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <div className="min-w-0 flex-1 sm:w-48 sm:flex-none">
                 <ListingSortSelect sort={sort} onSortChange={setSort} />
               </div>
               <Button
-                aria-controls="browse-filters"
                 aria-expanded={filtersOpen}
-                className="min-h-10 lg:hidden"
+                aria-haspopup="dialog"
+                className="min-h-10 shrink-0 whitespace-nowrap lg:hidden"
                 variant="secondary"
-                onPress={() => setFiltersOpen((open) => !open)}
+                onPress={() => setFiltersOpen(true)}
               >
                 <Icon className="size-4" name="filter" />
                 Filters
@@ -171,7 +174,7 @@ export function BrowseListingsPage() {
               {activeChips.map((chip) => (
                 <button
                   key={chip.key}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 text-xs font-medium text-campus-ink transition hover:border-line-strong"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 text-xs font-medium text-campus-ink transition hover:border-line-strong active:scale-[0.97]"
                   type="button"
                   onClick={chip.onRemove}
                 >
@@ -186,7 +189,7 @@ export function BrowseListingsPage() {
 
         <div className="grid items-start gap-6 lg:grid-cols-[16.5rem_minmax(0,1fr)]">
           <aside
-            className={`${filtersOpen ? "block" : "hidden"} panel p-4 lg:sticky lg:top-24 lg:block`}
+            className="panel hidden p-4 lg:sticky lg:top-24 lg:block"
             id="browse-filters"
           >
             <div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3">
@@ -216,15 +219,46 @@ export function BrowseListingsPage() {
               onCategoryChange={setCategoryId}
               onSortChange={setSort}
             />
-            <Button
-              fullWidth
-              className="mt-5 min-h-10 lg:hidden"
-              variant="primary"
-              onPress={() => setFiltersOpen(false)}
-            >
-              Show results
-            </Button>
           </aside>
+
+          <Modal
+            description={resultLabel}
+            isOpen={filtersOpen}
+            size="md"
+            title="Filters"
+            onClose={() => setFiltersOpen(false)}
+          >
+            <ListingFilters
+              availability={availability}
+              categories={categories}
+              categoryId={categoryId}
+              isCategoriesLoading={isCategoriesLoading}
+              layout="stack"
+              showSort={false}
+              sort={sort}
+              onAvailabilityChange={setAvailability}
+              onCategoryChange={setCategoryId}
+              onSortChange={setSort}
+            />
+            <div className="mt-6 flex items-center gap-2 border-t border-line pt-4">
+              {hasCustomFilters ? (
+                <Button
+                  className="min-h-11 flex-1"
+                  variant="secondary"
+                  onPress={resetFilters}
+                >
+                  Clear all
+                </Button>
+              ) : null}
+              <Button
+                className="min-h-11 flex-1"
+                variant="primary"
+                onPress={() => setFiltersOpen(false)}
+              >
+                Show results
+              </Button>
+            </div>
+          </Modal>
 
           <section aria-label="Listing results" className="min-w-0 space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -120,7 +120,7 @@ export function MyListingsPage() {
         title="My listings"
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           hint="Everything you have posted"
           icon="clipboardList"
@@ -173,7 +173,7 @@ export function MyListingsPage() {
                   <button
                     key={tab.id}
                     aria-selected={isActive}
-                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition ${
                       isActive
                         ? "bg-white text-campus-ink shadow-sm"
                         : "text-campus-ink/55 hover:text-campus-ink"
@@ -286,8 +286,8 @@ export function MyListingsPage() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end">
-                      <div className="w-40">
+                    <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap lg:shrink-0 lg:justify-end">
+                      <div className="col-span-2 w-full sm:w-40">
                         <Select
                           fullWidth
                           isDisabled={updatingId === listing.id}
@@ -324,7 +324,7 @@ export function MyListingsPage() {
                       </div>
 
                       <Button
-                        className="min-h-10"
+                        className="min-h-11 w-full sm:min-h-10 sm:w-auto"
                         variant="secondary"
                         onPress={() => navigate(editListingPath(listing.id))}
                       >
@@ -332,7 +332,7 @@ export function MyListingsPage() {
                         Edit
                       </Button>
                       <Button
-                        className="min-h-10"
+                        className="min-h-11 w-full sm:min-h-10 sm:w-auto"
                         variant="danger"
                         onPress={() => setDeleteTarget(listing)}
                       >

@@ -36,11 +36,12 @@ export function ConfirmDialog({
             ) : null}
             <AlertDialog.Footer className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <AlertDialog.CloseTrigger>
-                <Button variant="secondary" isDisabled={isConfirmLoading}>
+                <Button className="min-h-11 w-full sm:w-auto" variant="secondary" isDisabled={isConfirmLoading}>
                   {cancelLabel}
                 </Button>
               </AlertDialog.CloseTrigger>
               <Button
+                className="min-h-11 w-full sm:w-auto"
                 variant={isDestructive ? "danger" : "primary"}
                 isDisabled={isConfirmLoading}
                 onPress={handleConfirm}

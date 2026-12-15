@@ -5,6 +5,7 @@ import { ROUTES } from "@/constants/route.constants";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { Icon } from "@/components/ui/Icon";
 import { ParallaxLayer } from "@/components/marketing/ParallaxLayer";
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 
 const BENEFITS = [
   {
@@ -25,8 +26,10 @@ const BENEFITS = [
 ];
 
 export function AuthLayout() {
+  useScrollToTop();
+
   return (
-    <div className="min-h-screen bg-campus-paper lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <div className="min-h-dvh bg-campus-paper lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <aside className="relative hidden overflow-hidden bg-campus-ink lg:flex lg:flex-col">
         <ParallaxLayer className="absolute -inset-y-32 inset-x-0" speed={0.1}>
           <img
@@ -78,27 +81,28 @@ export function AuthLayout() {
         </div>
       </aside>
 
-      <div className="relative flex min-h-screen flex-col px-5 py-8 sm:px-10 md:px-14">
-        <div className="flex items-center justify-between gap-4">
+      <div className="relative flex min-h-dvh flex-col px-4 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8 md:px-14">
+        <div className="flex items-center justify-between gap-3">
           <Link
             to={ROUTES.home}
-            className="flex w-fit items-center gap-2.5 rounded-lg text-campus-ink lg:hidden"
+            className="flex min-w-0 w-fit items-center gap-2.5 rounded-lg text-campus-ink lg:hidden"
           >
             <BrandMark />
-            <span className="font-display text-base">{APP_NAME}</span>
+            <span className="font-display truncate text-[15px] sm:text-base">{APP_NAME}</span>
           </Link>
           <Link
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-campus-ink/65 transition hover:bg-surface-subtle hover:text-campus-ink"
+            aria-label="Back to marketplace"
+            className="ml-auto inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium text-campus-ink/65 transition hover:bg-surface-subtle hover:text-campus-ink sm:w-auto sm:justify-start"
             to={ROUTES.home}
           >
-            <Icon className="size-4" name="arrowLeft" />
-            Back to marketplace
+            <Icon className="size-4 shrink-0" name="arrowLeft" />
+            <span className="hidden sm:inline">Back to marketplace</span>
           </Link>
         </div>
 
-        <div className="flex flex-1 items-center justify-center py-8">
+        <div className="flex flex-1 items-center justify-center py-6 sm:py-8">
           <div className="w-full max-w-md">
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-8">
               <Outlet />
             </div>
             <p className="mt-5 text-center text-xs leading-relaxed text-campus-ink/50">

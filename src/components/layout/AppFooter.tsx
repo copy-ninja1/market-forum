@@ -15,8 +15,8 @@ export function AppFooter() {
 
   return (
     <footer className="mt-auto bg-campus-ink text-campus-paper">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 md:px-6 md:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
-        <div className="max-w-sm md:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 pb-2 pt-10 md:grid-cols-2 md:gap-10 md:px-6 md:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 max-w-sm md:col-span-2 lg:col-span-1">
           <Link to={ROUTES.home} className="flex w-fit items-center gap-2.5 rounded-md">
             <BrandMark className="bg-white text-campus-ink" />
             <span className="font-display text-lg text-white">{APP_NAME}</span>
@@ -128,7 +128,7 @@ export function AppFooter() {
           </ul>
         </nav>
 
-        <div className="space-y-2.5 text-sm text-white/65">
+        <div className="col-span-2 space-y-2.5 text-sm text-white/65 md:col-span-1">
           <p className="meta-label-light">Before you meet</p>
           <p className="leading-relaxed">
             Listings are posted by community members. They are not identity-verified and this
@@ -141,7 +141,7 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-xs text-white/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-4 text-xs text-white/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-6 lg:pb-4">
           <p>
             © {CURRENT_YEAR} {APP_NAME}. Listings are created by students.
           </p>

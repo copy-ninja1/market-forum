@@ -51,7 +51,7 @@ export function ListingGrid({
           className={
             view === "list"
               ? "space-y-3"
-              : "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+              : "grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3"
           }
         >
           {Array.from({ length: SKELETON_COUNT }, (_, index) =>
@@ -90,7 +90,7 @@ export function ListingGrid({
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
       {listings.map((listing) => (
         <li key={listing.id}>
           <ListingCard listing={listing} />

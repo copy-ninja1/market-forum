@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/layout/BrandMark";
 import { APP_NAME } from "@/constants/app.constants";
 import { ROUTES } from "@/constants/route.constants";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 
 const ADMIN_NAV: readonly { label: string; to: string; icon: IconName; end?: boolean }[] = [
   { label: "Overview", to: ROUTES.adminOverview, icon: "layoutDashboard", end: true },
@@ -31,6 +32,7 @@ const ADMIN_PAGE_TITLES: readonly { prefix: string; title: string }[] = [
 export function AdminLayout() {
   const { isAdmin, isAuthenticated, isLoading, profile, user, signOut } = useAuth();
   const { pathname } = useLocation();
+  useScrollToTop();
 
   if (isLoading) {
     return <LoadingState message="Loading admin tools…" fullScreen />;
@@ -50,9 +52,9 @@ export function AdminLayout() {
   const email = profile?.email ?? user?.email ?? "";
 
   return (
-    <div className="min-h-screen bg-campus-paper lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="bg-campus-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:px-4 lg:py-5">
-        <div className="flex items-center justify-between gap-4 px-4 py-4 lg:px-2 lg:py-0">
+    <div className="min-h-dvh bg-campus-paper lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside className="sticky top-0 z-30 bg-campus-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:px-4 lg:py-5">
+        <div className="flex items-center justify-between gap-4 px-4 py-3 pt-safe lg:px-2 lg:py-0 lg:pt-0">
           <Link to={ROUTES.adminOverview} className="flex items-center gap-2.5 rounded-lg">
             <BrandMark className="bg-white text-campus-ink" />
             <span className="min-w-0">
@@ -151,7 +153,7 @@ export function AdminLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 md:px-8 md:pb-20 md:pt-8">
+        <main className="mx-auto w-full max-w-6xl px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-5 md:px-8 md:pb-20 md:pt-8">
           <Outlet />
         </main>
       </div>

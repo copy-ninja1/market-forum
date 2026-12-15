@@ -8,7 +8,7 @@ export function ProtectedRoute() {
   const location = useLocation();
 
   if (isLoading) {
-    return <LoadingState message="Checking your session…" fullScreen />;
+    return <LoadingState className="min-h-[50dvh]" message="Checking your session…" />;
   }
 
   if (!isAuthenticated) {

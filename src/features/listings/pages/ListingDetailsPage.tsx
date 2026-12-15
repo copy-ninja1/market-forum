@@ -113,58 +113,16 @@ export function ListingDetailsPage() {
         ]}
       />
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="min-w-0 space-y-8">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <ListingImageGallery images={listing.images} title={listing.title} />
-
-          <section className="panel p-5 sm:p-6">
-            <h2 className="font-display text-lg text-campus-ink">Description</h2>
-            <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-campus-ink/70">
-              {listing.description}
-            </p>
-          </section>
-
-          {!isOwner ? (
-            <section className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div className="flex gap-3.5">
-                <span
-                  aria-hidden
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 ring-1 ring-amber-100"
-                >
-                  <Icon className="size-5" name="flag" />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold text-campus-ink">
-                    Something wrong with this listing?
-                  </h2>
-                  <p className="mt-1 max-w-lg text-sm leading-relaxed text-campus-ink/60">
-                    Flag misleading or prohibited content for moderator review. Reports are
-                    private.
-                  </p>
-                </div>
-              </div>
-              {isAuthenticated ? (
-                <Button
-                  className="min-h-10 shrink-0"
-                  variant="secondary"
-                  onPress={() => setReportOpen(true)}
-                >
-                  Report listing
-                </Button>
-              ) : (
-                <Link
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-campus-ink transition hover:bg-surface-subtle"
-                  to={ROUTES.signIn}
-                  state={{ from: window.location.pathname }}
-                >
-                  Sign in to report
-                </Link>
-              )}
-            </section>
-          ) : null}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24">
+        <aside
+          className={`min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:self-start ${
+            isOwner ? "lg:row-span-2" : "lg:row-span-3"
+          }`}
+        >
           <div className="panel overflow-hidden">
             <div className="space-y-4 p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
@@ -243,7 +201,7 @@ export function ListingDetailsPage() {
                 {isOwner ? (
                   <>
                     <Button
-                      className="min-h-10"
+                      className="min-h-11"
                       variant="primary"
                       onPress={() => navigate(editListingPath(listing.id))}
                     >
@@ -251,7 +209,7 @@ export function ListingDetailsPage() {
                       Edit listing
                     </Button>
                     <Button
-                      className="min-h-10"
+                      className="min-h-11"
                       variant="secondary"
                       onPress={() => navigate(ROUTES.myListings)}
                     >
@@ -261,7 +219,7 @@ export function ListingDetailsPage() {
                   </>
                 ) : (
                   <Link
-                    className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-campus-ink transition hover:bg-surface-subtle"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-campus-ink transition hover:bg-surface-subtle"
                     to={memberPath(listing.ownerUid)}
                   >
                     <Icon className="size-4" name="user" />
@@ -283,6 +241,52 @@ export function ListingDetailsPage() {
             </div>
           </div>
         </aside>
+
+        <section className="panel min-w-0 p-5 sm:p-6 lg:col-start-1 lg:row-start-2">
+          <h2 className="font-display text-lg text-campus-ink">Description</h2>
+          <p className="mt-3 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-campus-ink/70">
+            {listing.description}
+          </p>
+        </section>
+
+        {!isOwner ? (
+          <section className="panel flex min-w-0 flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 lg:col-start-1 lg:row-start-3">
+            <div className="flex gap-3.5">
+              <span
+                aria-hidden
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 ring-1 ring-amber-100"
+              >
+                <Icon className="size-5" name="flag" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-campus-ink">
+                  Something wrong with this listing?
+                </h2>
+                <p className="mt-1 max-w-lg text-sm leading-relaxed text-campus-ink/60">
+                  Flag misleading or prohibited content for moderator review. Reports are
+                  private.
+                </p>
+              </div>
+            </div>
+            {isAuthenticated ? (
+              <Button
+                className="min-h-11 shrink-0"
+                variant="secondary"
+                onPress={() => setReportOpen(true)}
+              >
+                Report listing
+              </Button>
+            ) : (
+              <Link
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-campus-ink transition hover:bg-surface-subtle"
+                to={ROUTES.signIn}
+                state={{ from: window.location.pathname }}
+              >
+                Sign in to report
+              </Link>
+            )}
+          </section>
+        ) : null}
       </div>
 
       {!isOwner && isAuthenticated ? (

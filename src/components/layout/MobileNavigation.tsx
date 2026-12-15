@@ -17,7 +17,7 @@ type MobileNavigationProps = {
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
-    "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition",
+    "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition active:scale-[0.99]",
     isActive
       ? "bg-brand-50 text-brand-700"
       : "text-campus-ink/75 hover:bg-surface-subtle hover:text-campus-ink",
@@ -77,7 +77,7 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
         aria-controls="mobile-nav-panel"
         aria-expanded={menuOpen}
         aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-white text-campus-ink transition hover:bg-surface-subtle"
+        className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-white text-campus-ink transition hover:bg-surface-subtle active:scale-95"
         type="button"
         onClick={() => setOpen(!menuOpen)}
       >
@@ -88,21 +88,25 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
         <div className="fixed inset-0 z-50">
           <div
             aria-hidden
-            className="absolute inset-0 bg-campus-ink/45 backdrop-blur-[2px]"
+            className="modal-overlay absolute inset-0 bg-campus-ink/45 backdrop-blur-[2px]"
             onClick={closeMenu}
           />
           <div
-            className="absolute inset-y-0 right-0 flex w-[min(20rem,88vw)] flex-col bg-white shadow-2xl"
+            className="drawer-sheet absolute inset-y-0 right-0 flex w-[min(20rem,88vw)] flex-col bg-white shadow-2xl"
             id="mobile-nav-panel"
           >
-            <div className="flex h-16 items-center justify-between border-b border-line px-4">
-              <Link to={ROUTES.home} className="flex items-center gap-2.5" onClick={closeMenu}>
+            <div className="flex min-h-16 shrink-0 items-center justify-between border-b border-line px-4 pt-safe">
+              <Link
+                to={ROUTES.home}
+                className="flex min-w-0 items-center gap-2.5"
+                onClick={closeMenu}
+              >
                 <BrandMark />
-                <span className="font-display text-[15px] text-campus-ink">{APP_NAME}</span>
+                <span className="font-display truncate text-[15px] text-campus-ink">{APP_NAME}</span>
               </Link>
               <button
                 aria-label="Close navigation menu"
-                className="inline-flex size-10 items-center justify-center rounded-lg border border-line text-campus-ink/70 transition hover:bg-surface-subtle"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-campus-ink/70 transition hover:bg-surface-subtle active:scale-95"
                 type="button"
                 onClick={closeMenu}
               >
@@ -110,7 +114,7 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 py-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-safe">
               <Button
                 className="min-h-11 w-full"
                 variant="primary"
@@ -171,7 +175,7 @@ export function MobileNavigation({ onOpenChange }: MobileNavigationProps) {
                       </NavLink>
                     ) : null}
                     <button
-                      className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+                      className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 active:scale-[0.99]"
                       type="button"
                       onClick={async () => {
                         await signOut();

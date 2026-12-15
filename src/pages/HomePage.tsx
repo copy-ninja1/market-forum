@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ParallaxLayer } from "@/components/marketing/ParallaxLayer";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { APP_NAME } from "@/constants/app.constants";
 import {
   MARKET_IMAGES,
   MARKET_LANES,
@@ -113,27 +112,26 @@ export function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-campus-ink/90 via-transparent to-campus-ink/40" />
         <div className="app-grid absolute inset-0 opacity-60" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6 md:pb-32 md:pt-24">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
-            <Icon className="size-3.5 text-brand-200" name="sparkles" />
-            {APP_NAME} · Campus marketplace
-          </p>
-
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 md:px-6 md:pb-32 md:pt-24">
           <h1 className="font-display mt-6 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Sell what you are done with. Find what you need next.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            A structured campus board for textbooks, gear, and dorm essentials — with a price,
-            a condition, and a way to reach the person who posted it.
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-base md:text-lg">
+            A structured campus board for textbooks, gear, and dorm essentials —
+            with a price, a condition, and a way to reach the person who posted
+            it.
           </p>
 
-          <form className="mt-8 max-w-2xl" onSubmit={submitSearch}>
+          <form className="mt-6 max-w-2xl sm:mt-8" onSubmit={submitSearch}>
             <label className="sr-only" htmlFor="home-search">
               Search listings
             </label>
             <div className="flex flex-col gap-2 rounded-xl border border-white/10 bg-white p-1.5 shadow-2xl sm:flex-row sm:items-center">
               <div className="flex min-w-0 flex-1 items-center gap-2 pl-3">
-                <Icon className="size-5 shrink-0 text-campus-ink/40" name="search" />
+                <Icon
+                  className="size-5 shrink-0 text-campus-ink/40"
+                  name="search"
+                />
                 <input
                   className="h-11 w-full bg-transparent pr-3 text-base text-campus-ink outline-none placeholder:text-campus-ink/45"
                   id="home-search"
@@ -163,7 +161,7 @@ export function HomePage() {
             </div>
           </form>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <Link
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-campus-ink transition hover:bg-white/90"
               to={ROUTES.browse}
@@ -173,7 +171,9 @@ export function HomePage() {
             </Link>
             <Link
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-              state={isAuthenticated ? undefined : { from: ROUTES.createListing }}
+              state={
+                isAuthenticated ? undefined : { from: ROUTES.createListing }
+              }
               to={postTarget}
             >
               {isAuthenticated ? "Post a listing" : "Sign in to post"}
@@ -183,17 +183,21 @@ export function HomePage() {
       </section>
 
       <section className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 md:px-6">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm min-[420px]:grid-cols-2 lg:grid-cols-4">
           {HERO_FEATURES.map((feature) => (
-            <article key={feature.title} className="bg-white p-5">
+            <article key={feature.title} className="bg-white p-4 sm:p-5">
               <span
                 aria-hidden
                 className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700 ring-1 ring-brand-100"
               >
                 <Icon className="size-4" name={feature.icon} />
               </span>
-              <h2 className="mt-3 text-sm font-semibold text-campus-ink">{feature.title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-campus-ink/60">{feature.copy}</p>
+              <h2 className="mt-3 text-sm font-semibold text-campus-ink">
+                {feature.title}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-campus-ink/60">
+                {feature.copy}
+              </p>
             </article>
           ))}
         </div>
@@ -216,35 +220,39 @@ export function HomePage() {
           </Link>
         </div>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
           {MARKET_LANES.map((lane) => (
             <li key={lane.title}>
               <Link
-                className="group block overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-md"
+                className="group block overflow-hidden rounded-xl border border-line bg-white transition active:scale-[0.985] sm:hover:-translate-y-0.5 sm:hover:border-line-strong sm:hover:shadow-md"
                 to={`${ROUTES.browse}?q=${encodeURIComponent(lane.query)}`}
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-campus-mist">
+                <div className="relative aspect-[4/3] overflow-hidden bg-campus-mist sm:aspect-[16/10]">
                   <img
                     alt=""
                     className="size-full object-cover transition duration-500 group-hover:scale-105"
                     decoding="async"
                     height={600}
                     loading="lazy"
-                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 47vw, 100vw"
+                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 47vw, 45vw"
                     src={lane.image.src}
                     srcSet={lane.image.srcSet}
                     width={960}
                   />
                 </div>
-                <div className="p-4">
+                <div className="p-3 sm:p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-base text-campus-ink">{lane.title}</h3>
+                    <h3 className="font-display text-sm text-campus-ink sm:text-base">
+                      {lane.title}
+                    </h3>
                     <Icon
-                      className="size-4 text-campus-ink/35 transition group-hover:translate-x-0.5 group-hover:text-brand-600"
+                      className="size-4 shrink-0 text-campus-ink/35 transition group-hover:translate-x-0.5 group-hover:text-brand-600"
                       name="arrowRight"
                     />
                   </div>
-                  <p className="mt-1 text-sm text-campus-ink/60">{lane.caption}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-campus-ink/60 sm:text-sm">
+                    {lane.caption}
+                  </p>
                 </div>
               </Link>
             </li>
@@ -260,14 +268,17 @@ export function HomePage() {
               From posting to pick-up in three steps
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-campus-ink/60 md:text-[15px]">
-              The marketplace keeps every listing consistent so buyers can compare quickly and
-              sellers can keep details current.
+              The marketplace keeps every listing consistent so buyers can
+              compare quickly and sellers can keep details current.
             </p>
           </div>
 
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          <ol className="mt-7 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-3">
             {STEPS.map((step) => (
-              <li key={step.index} className="rounded-xl border border-line bg-campus-paper p-5">
+              <li
+                key={step.index}
+                className="rounded-xl border border-line bg-campus-paper p-5"
+              >
                 <div className="flex items-center justify-between gap-3">
                   <span
                     aria-hidden
@@ -279,8 +290,12 @@ export function HomePage() {
                     {step.index}
                   </span>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-campus-ink">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-campus-ink/60">{step.copy}</p>
+                <h3 className="mt-4 text-base font-semibold text-campus-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-campus-ink/60">
+                  {step.copy}
+                </p>
               </li>
             ))}
           </ol>
@@ -310,17 +325,22 @@ export function HomePage() {
               Clear the room before the next move-out.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-white/70">
-              A listing takes a title, price, category, condition, location, and the contact
-              method you are comfortable sharing. Buyers reach you directly.
+              A listing takes a title, price, category, condition, location, and
+              the contact method you are comfortable sharing. Buyers reach you
+              directly.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <Link
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-campus-ink transition hover:bg-white/90"
-                state={isAuthenticated ? undefined : { from: ROUTES.createListing }}
+                state={
+                  isAuthenticated ? undefined : { from: ROUTES.createListing }
+                }
                 to={postTarget}
               >
                 <Icon className="size-4" name="plus" />
-                {isAuthenticated ? "Post a listing" : "Create an account to post"}
+                {isAuthenticated
+                  ? "Post a listing"
+                  : "Create an account to post"}
               </Link>
               <Link
                 className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
@@ -367,7 +387,8 @@ export function HomePage() {
                 Ready to clear some space?
               </h2>
               <p className="mt-1 text-sm text-campus-ink/60">
-                Create a free account to post your first listing and track it from your workspace.
+                Create a free account to post your first listing and track it
+                from your workspace.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

@@ -20,18 +20,22 @@ type StatCardProps = {
 
 export function StatCard({ label, value, hint, icon, tone = "neutral" }: StatCardProps) {
   return (
-    <article className="panel flex items-start justify-between gap-4 px-4 py-4 sm:px-5">
+    <article className="panel flex items-start justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-5 sm:py-4">
       <div className="min-w-0">
-        <p className="meta-label">{label}</p>
-        <p className="font-display mt-2 text-2xl tabular-nums tracking-tight text-campus-ink sm:text-[1.75rem]">
+        <p className="meta-label text-[11px] sm:text-xs">{label}</p>
+        <p className="font-display mt-1.5 text-xl tabular-nums tracking-tight text-campus-ink sm:mt-2 sm:text-[1.75rem]">
           {value}
         </p>
-        {hint ? <p className="mt-1 text-xs leading-relaxed text-campus-ink/60 sm:text-sm">{hint}</p> : null}
+        {hint ? (
+          <p className="mt-0.5 text-[11px] leading-snug text-campus-ink/60 sm:mt-1 sm:text-sm sm:leading-relaxed">
+            {hint}
+          </p>
+        ) : null}
       </div>
       {icon ? (
         <span
           aria-hidden
-          className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 ${TONE_CLASSES[tone]}`}
+          className={`hidden size-9 shrink-0 items-center justify-center rounded-lg ring-1 sm:inline-flex sm:size-10 ${TONE_CLASSES[tone]}`}
         >
           <Icon className="size-5" name={icon} />
         </span>

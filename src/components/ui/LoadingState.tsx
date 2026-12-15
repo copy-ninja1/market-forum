@@ -7,7 +7,7 @@ export function LoadingState({
   fullScreen = false,
 }: LoadingStateProps) {
   const containerClass = fullScreen
-    ? "flex min-h-screen flex-col items-center justify-center gap-3 bg-campus-paper"
+    ? "flex min-h-dvh flex-col items-center justify-center gap-3 bg-campus-paper px-4"
     : "panel flex flex-col items-center justify-center gap-3 py-16";
 
   return (

@@ -16,14 +16,14 @@ export function AppHeader({ className }: AppHeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-line bg-white/90 text-campus-ink backdrop-blur-md ${className ?? ""}`.trim()}
+      className={`sticky top-0 z-40 border-b border-line bg-white/90 pt-safe text-campus-ink backdrop-blur-md ${className ?? ""}`.trim()}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 md:h-16 md:px-6">
         <div className="flex min-w-0 items-center gap-4 md:gap-7">
           <Link
             to={ROUTES.home}
             aria-label={APP_NAME}
-            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg transition active:scale-[0.98]"
           >
             <BrandMark />
             <span className="font-display max-w-[9.5rem] truncate text-[15px] leading-none text-campus-ink sm:max-w-none sm:text-base">

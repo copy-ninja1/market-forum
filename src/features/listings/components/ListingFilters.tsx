@@ -26,7 +26,7 @@ function FilterOption({
   return (
     <button
       aria-pressed={isSelected}
-      className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg border px-3 text-left text-sm transition ${
+      className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border px-3 text-left text-sm transition active:scale-[0.99] ${
         isSelected
           ? "border-brand-200 bg-brand-50 font-semibold text-brand-700"
           : "border-transparent text-campus-ink/70 hover:bg-surface-subtle hover:text-campus-ink"

@@ -123,7 +123,7 @@ export function ModerationQueuePage() {
                   <button
                     key={tab.id}
                     aria-selected={isActive}
-                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition ${
                       isActive
                         ? "bg-white text-campus-ink shadow-sm"
                         : "text-campus-ink/55 hover:text-campus-ink"
